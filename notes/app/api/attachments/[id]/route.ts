@@ -2,6 +2,7 @@ import { guardOwned } from '@/lib/api'
 import { NextRequest, NextResponse } from 'next/server'
 import { getDb, schema } from '@/lib/db'
 import { eq } from 'drizzle-orm'
+import { attachmentResponse } from '@/lib/attachment-response'
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const denied = await guardOwned('attachment', id)
@@ -11,7 +12,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
   if (!a) return NextResponse.json({ error: 'not found' }, { status: 404 })
   if (a.storageUrl) return NextResponse.redirect(a.storageUrl)
   if (!a.data) return NextResponse.json({ error: 'no data' }, { status: 404 })
-  return new NextResponse(Buffer.from(a.data, 'base64'), { headers: { 'Content-Type': a.mime, 'Content-Disposition': `inline; filename="${a.name}"`, 'Cache-Control': 'private, max-age=3600' } })
+  return attachmentResponse({ data: a.data, mime: a.mime, name: a.name })
 }
 
 export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {

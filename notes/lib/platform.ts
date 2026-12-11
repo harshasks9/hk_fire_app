@@ -26,7 +26,7 @@ export interface PlatformSettings {
 export const PLATFORM_KEY = 'platform:settings'
 
 export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
-  signupMode: 'open',
+  signupMode: 'invite',
   requireEmailVerification: false,
   allowSampleData: true,
   announcement: '',

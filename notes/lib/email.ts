@@ -11,6 +11,15 @@ export function emailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY)
 }
 
+/**
+  Whether a verification/reset link may be handed back to the caller when the
+  email could not be delivered. Only on a local development server: anywhere
+  else the link would let whoever asked take over the account.
+*/
+export function revealLinksToCaller(): boolean {
+  return !process.env.VERCEL && process.env.NODE_ENV !== 'production'
+}
+
 export function emailFrom(productName = 'Notes'): string {
   return process.env.EMAIL_FROM || `${productName} <onboarding@resend.dev>`
 }
