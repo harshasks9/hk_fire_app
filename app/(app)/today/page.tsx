@@ -52,7 +52,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       <div className="grid gap-x-10 md:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0">
           <Section title="Journal" hint={data.journal ? undefined : 'your daily note'}>
-            <DailyNote day={day} isToday={data.isToday} note={data.journal ? { id: data.journal.id, title: data.journal.title, contentJson: data.journal.contentJson } : null} contextName={scope.active.name} />
+            <DailyNote day={day} isToday={data.isToday} note={data.journal ? { id: data.journal.id, title: data.journal.title, contentJson: data.journal.contentJson, revision: data.journal.revision } : null} contextName={scope.active.name} />
           </Section>
 
           {data.captured.length ? (

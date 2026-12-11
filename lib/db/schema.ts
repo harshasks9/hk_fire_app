@@ -134,6 +134,8 @@ export const notes = pgTable(
     source: text('source').notNull().default('editor'),
     sourceUrl: text('source_url'),
     wordCount: integer('word_count').notNull().default(0),
+    /** Bumped on every content or title change; edits carry the revision they started from. */
+    revision: integer('revision').notNull().default(0),
     /** Tags derived from the content by the pipeline (lowercase, kebab-case). */
     tags: jsonb('tags').$type<string[]>().notNull().default([]),
     /** Tags the owner added by hand; kept across reprocessing. */
@@ -619,7 +621,7 @@ export const noteVersions = pgTable('note_versions', {
   contentJson: jsonb('content_json').notNull(),
   contentText: text('content_text').notNull().default(''),
   wordCount: integer('word_count').notNull().default(0),
-  reason: text('reason').$type<'save' | 'restore' | 'import' | 'manual' | 'original'>().notNull().default('save'),
+  reason: text('reason').$type<'save' | 'restore' | 'import' | 'manual' | 'original' | 'conflict'>().notNull().default('save'),
   createdAt: now('created_at'),
 }, (t) => [index('note_versions_note_idx').on(t.noteId, t.createdAt)])
 

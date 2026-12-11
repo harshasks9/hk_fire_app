@@ -7,7 +7,7 @@
   Stages the UI follows (derived, no extra columns):
     uploading → extracting → filing → done | failed
 */
-import { asc, eq } from 'drizzle-orm'
+import { asc, eq, sql } from 'drizzle-orm'
 import { after } from 'next/server'
 import { getDb, schema } from '../db'
 import { createNote, addSource } from '../notes'
@@ -128,7 +128,7 @@ async function writeExtraction(noteId: string, fileName: string, ex: Extracted) 
   const doc = markdownToDoc([...head, body].join('\n\n'))
   const text = docToText(doc)
   const title = ex.title?.trim() || current.title || titleFromFilename(fileName)
-  await db.update(schema.notes).set({ title, contentJson: doc, contentText: text, wordCount: wordCount(text), kind: 'document', status: 'inbox', updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
+  await db.update(schema.notes).set({ title, contentJson: doc, contentText: text, wordCount: wordCount(text), kind: 'document', status: 'inbox', revision: sql`${schema.notes.revision} + 1`, updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
 }
 
 export async function documentStatus(noteId: string): Promise<DocumentStatus | null> {

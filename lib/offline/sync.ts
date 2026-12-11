@@ -41,7 +41,7 @@ export function isNetworkError(e: unknown): boolean {
 export async function refreshPending() {
   try {
     const items = await outboxAll()
-    emit({ pending: items.length, failed: items.filter((i) => i.attempts >= 3 && i.error).length })
+    emit({ pending: items.length, failed: items.filter((i) => (i.attempts >= 3 && i.error) || (i.kind === 'note-patch' && i.conflict)).length })
   } catch {
     /* no IndexedDB */
   }
@@ -74,10 +74,12 @@ export async function saveDraft(id: string, patch: { title?: string; markdown?: 
 }
 
 /** Queue an edit to an existing note. One entry per note: the latest content wins. */
-export async function savePatchOffline(input: { noteId: string; title: string; contentJson: unknown }): Promise<void> {
+export async function savePatchOffline(input: { noteId: string; title?: string; contentJson: unknown; baseRevision?: number }): Promise<void> {
   const id = `patch_${input.noteId}`
   const cur = await outboxGet(id)
-  const item: NotePatchItem = { id, kind: 'note-patch', createdAt: cur?.createdAt ?? Date.now(), updatedAt: Date.now(), attempts: 0, noteId: input.noteId, title: input.title, contentJson: input.contentJson }
+  // Keep the revision the first unsynced edit was based on: that is what the server must still have.
+  const baseRevision = cur && cur.kind === 'note-patch' && typeof cur.baseRevision === 'number' ? cur.baseRevision : input.baseRevision
+  const item: NotePatchItem = { id, kind: 'note-patch', createdAt: cur?.createdAt ?? Date.now(), updatedAt: Date.now(), attempts: 0, noteId: input.noteId, title: input.title ?? (cur && cur.kind === 'note-patch' ? cur.title : undefined), contentJson: input.contentJson, baseRevision }
   await outboxPut(item)
   await refreshPending()
   requestBackgroundSync()
@@ -109,7 +111,10 @@ function requestBackgroundSync() {
 
 /* --------------------------------- replay ---------------------------------- */
 
-async function send(item: OutboxItem): Promise<{ noteId?: string }> {
+/** The most a non-network failure is retried before it waits for the user. */
+export const MAX_ATTEMPTS = 5
+
+async function send(item: OutboxItem): Promise<{ noteId?: string; revision?: number }> {
   if (item.kind === 'capture') {
     const fd = new FormData()
     fd.set('text', item.text)
@@ -127,10 +132,12 @@ async function send(item: OutboxItem): Promise<{ noteId?: string }> {
     const j = (await res.json()) as { id: string }
     return { noteId: j.id }
   }
-  const res = await fetch(`/api/notes/${item.noteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: item.title, contentJson: item.contentJson, process: true }) })
+  const res = await fetch(`/api/notes/${item.noteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: item.title, contentJson: item.contentJson, process: true, baseRevision: item.baseRevision }) })
   if (res.status === 404) return {} // the note was deleted elsewhere: drop the edit
+  if (res.status === 409) throw Object.assign(new Error('Changed on another device. Open the note to choose which copy to keep.'), { status: 409, conflict: true })
   if (!res.ok) throw Object.assign(new Error(`Could not save note (HTTP ${res.status})`), { status: res.status })
-  return { noteId: item.noteId }
+  const j = (await res.json().catch(() => ({}))) as { revision?: number }
+  return { noteId: item.noteId, revision: j.revision }
 }
 
 let flushing: Promise<void> | null = null
@@ -153,14 +160,17 @@ export function flushOutbox(): Promise<void> {
       for (const item of items) {
         if (item.kind === 'note-create' && !item.title.trim() && !item.markdown.trim()) { await outboxDelete(item.id); continue }
         if (item.kind === 'capture' && !item.text.trim() && !item.files.length) { await outboxDelete(item.id); continue }
+        // Waiting for the user: a conflict to resolve, or a server rejection that kept repeating.
+        if ((item.kind === 'note-patch' && item.conflict) || (item.error && item.attempts >= MAX_ATTEMPTS)) continue
         try {
           const r = await send(item)
           await outboxDelete(item.id)
           synced++
-          window.dispatchEvent(new CustomEvent('hkn:synced-item', { detail: { id: item.id, kind: item.kind, noteId: r.noteId } }))
+          window.dispatchEvent(new CustomEvent('hkn:synced-item', { detail: { id: item.id, kind: item.kind, noteId: r.noteId, revision: r.revision } }))
         } catch (e) {
           if (isNetworkError(e)) { setOnline(false); break }
-          await outboxPut({ ...item, attempts: item.attempts + 1, error: String((e as Error).message ?? e) })
+          const conflict = (e as { conflict?: boolean }).conflict === true
+          await outboxPut({ ...item, attempts: conflict ? MAX_ATTEMPTS : item.attempts + 1, error: String((e as Error).message ?? e), ...(item.kind === 'note-patch' && conflict ? { conflict: true } : {}) } as OutboxItem)
         }
       }
     } finally {

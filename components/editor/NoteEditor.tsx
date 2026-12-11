@@ -18,10 +18,10 @@ import { Callout, HighlightRange, ListTaskShortcut, Sheet } from './extensions'
 import { SlashCommand, slashItems, mentionSuggestion } from './SlashMenu'
 import { NoteLink } from './NoteLink'
 import { api } from '@/lib/client'
-import { cx, relativeTime } from '@/lib/util'
+import { canonicalJson, cx, relativeTime } from '@/lib/util'
 import { useToast, Spinner, AiMark } from '@/components/ui'
 import type { RewriteMode } from '@/lib/ai/types'
-import { isNetworkError, pendingPatchFor, savePatchOffline, useOffline } from '@/lib/offline/sync'
+import { isNetworkError, pendingPatchFor, removeOutboxItem, savePatchOffline, useOffline } from '@/lib/offline/sync'
 import { TemplatePicker } from '@/components/notes/TemplatePicker'
 
 export interface NoteEditorProps {
@@ -29,6 +29,8 @@ export interface NoteEditorProps {
   /** What the editor saves into: a note (default) or a task's details. */
   target?: 'note' | 'task'
   initialTitle: string
+  /** The note's revision when it was loaded; saves are rejected if the server has moved on. */
+  initialRevision?: number
   initialContent: unknown
   highlight?: string
   readOnly?: boolean
@@ -41,7 +43,7 @@ export interface NoteEditorProps {
 
 type AiResult = { mode: RewriteMode; text: string; provider: string; from: number; to: number; top: number; left: number }
 
-export function NoteEditor({ noteId, target = 'note', initialTitle, initialContent, highlight, readOnly, onSaved, placeholder, meta, summary }: NoteEditorProps) {
+export function NoteEditor({ noteId, target = 'note', initialTitle, initialRevision = 0, initialContent, highlight, readOnly, onSaved, placeholder, meta, summary }: NoteEditorProps) {
   const isTask = target === 'task'
   const router = useRouter()
   const toast = useToast()
@@ -61,18 +63,62 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
   const titleRef = React.useRef<HTMLTextAreaElement>(null)
   const titleValue = React.useRef(initialTitle)
 
-  const persist = React.useCallback(async (patch: { title?: string; contentJson?: unknown }, process = false) => {
-    setSaveState('saving')
-    const keepLocally = async () => {
-      // No network: keep the latest content on this device; it is replayed when the connection returns.
-      await savePatchOffline({ noteId, title: patch.title ?? titleValue.current, contentJson: patch.contentJson ?? editorRef.current?.getJSON() })
-      setSavedAt(new Date())
-      setSaveState('offline')
-    }
+  /*
+    Save engine. Edits are sent one request at a time with the revision they
+    were based on; a newer request waits for the previous one, and only the
+    latest content is sent. If the server has a newer copy (another tab, device,
+    or a server-side change) nothing is overwritten: a conflict banner lets the
+    user load the latest copy or keep theirs (the other copy goes to history).
+  */
+  const revisionRef = React.useRef(initialRevision)
+  const titleDirty = React.useRef(false)
+  const pendingJob = React.useRef<{ process: boolean } | null>(null)
+  const running = React.useRef(false)
+  const dirty = React.useRef(false)
+  const forceNext = React.useRef(false)
+  const [conflict, setConflict] = React.useState<{ revision: number; title: string; contentJson: unknown } | null>(null)
+  const conflictRef = React.useRef(false)
+  conflictRef.current = !!conflict
+  const channel = React.useRef<BroadcastChannel | null>(null)
+
+  const body = React.useCallback((process: boolean) => {
+    const contentJson = editorRef.current?.getJSON()
+    if (isTask) return { ...(titleDirty.current ? { title: titleValue.current } : {}), ...(contentJson ? { details: contentJson } : {}) }
+    return { ...(titleDirty.current ? { title: titleValue.current } : {}), contentJson, process, baseRevision: revisionRef.current, ...(forceNext.current ? { force: true } : {}) }
+  }, [isTask])
+
+  const keepLocally = React.useCallback(async () => {
+    // No network: keep the latest content on this device; it is replayed when the connection returns.
+    const contentJson = editorRef.current?.getJSON()
+    if (!contentJson) return
+    await savePatchOffline({ noteId, title: titleDirty.current ? titleValue.current : undefined, contentJson, baseRevision: revisionRef.current })
+    setSavedAt(new Date())
+    setSaveState('offline')
+  }, [noteId])
+
+  const sendOnce = React.useCallback(async (process: boolean) => {
     if (typeof navigator !== 'undefined' && !navigator.onLine && !isTask) { await keepLocally(); return }
     try {
-      if (isTask) await api(`/api/tasks/${noteId}`, { method: 'PATCH', json: { ...(patch.title !== undefined ? { title: patch.title } : {}), ...(patch.contentJson !== undefined ? { details: patch.contentJson } : {}) } })
-      else await api(`/api/notes/${noteId}`, { method: 'PATCH', json: { ...patch, process } })
+      if (isTask) {
+        await api(`/api/tasks/${noteId}`, { method: 'PATCH', json: body(false) })
+      } else {
+        const res = await fetch(`/api/notes/${noteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body(process)) })
+        if (res.status === 503 && res.headers.get('x-hkn-offline')) throw Object.assign(new Error('You are offline'), { offline: true })
+        if (res.status === 409) {
+          const j = (await res.json()) as { current: { revision: number; title: string; contentJson: unknown } }
+          conflictRef.current = true
+          setConflict(j.current)
+          setSaveState('idle')
+          return
+        }
+        if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { error?: string }).error ?? `HTTP ${res.status}`)
+        const j = (await res.json()) as { revision?: number }
+        if (typeof j.revision === 'number') revisionRef.current = j.revision
+        forceNext.current = false
+        // Saved online: an older copy waiting on this device is now stale.
+        pendingPatchFor(noteId).then((p) => (p ? removeOutboxItem(p.id) : undefined)).catch(() => undefined)
+        channel.current?.postMessage({ noteId, revision: revisionRef.current, title: titleValue.current, contentJson: editorRef.current?.getJSON() })
+      }
       const at = new Date()
       setSavedAt(at)
       setSaveState('saved')
@@ -83,14 +129,45 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
       setSaveState('idle')
       toast.push({ text: `Save failed: ${String(e)}`, tone: 'danger' })
     }
-  }, [noteId, isTask, onSaved, router, toast])
+  }, [noteId, isTask, body, keepLocally, onSaved, router, toast])
 
-  const scheduleSave = React.useCallback((editor: Editor) => {
+  const drain = React.useCallback(async () => {
+    if (running.current) return
+    running.current = true
+    try {
+      while (pendingJob.current && !conflictRef.current) {
+        const job = pendingJob.current
+        pendingJob.current = null
+        setSaveState('saving')
+        await sendOnce(job.process)
+      }
+    } finally {
+      running.current = false
+      if (!pendingJob.current) dirty.current = false
+    }
+  }, [sendOnce])
+
+  const persist = React.useCallback((process = false) => {
+    pendingJob.current = { process: process || !!pendingJob.current?.process }
+    void drain()
+  }, [drain])
+
+  const flushNow = React.useCallback(() => {
+    if (!dirty.current) return
+    window.clearTimeout(saveTimer.current)
+    if (!pendingJob.current) pendingJob.current = { process: false }
+    void drain()
+  }, [drain])
+
+  const markDirty = React.useCallback(() => {
+    dirty.current = true
     window.clearTimeout(saveTimer.current)
     window.clearTimeout(processTimer.current)
-    saveTimer.current = window.setTimeout(() => persist({ title: titleValue.current, contentJson: editor.getJSON() }), 700)
-    if (!isTask) processTimer.current = window.setTimeout(() => persist({ title: titleValue.current, contentJson: editor.getJSON() }, true), 4000)
+    saveTimer.current = window.setTimeout(() => persist(false), 700)
+    if (!isTask) processTimer.current = window.setTimeout(() => persist(true), 4000)
   }, [persist, isTask])
+
+  const scheduleSave = React.useCallback((_editor: Editor) => markDirty(), [markDirty])
 
   const runInlineAi = React.useCallback(async (mode: RewriteMode, editor: Editor, opts: { question?: string; whole?: boolean } = {}) => {
     const { from, to } = editor.state.selection
@@ -133,7 +210,8 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
           try {
             const r = await api<{ id: string; created: boolean }>('/api/links', { method: 'POST', json: { title: label } })
             ed.commands.resolveNoteLink(label, r.id)
-            await persist({ title: titleValue.current, contentJson: ed.getJSON() })
+            dirty.current = true
+            persist(false)
             toast.push({ text: r.created ? `Created “${label}”` : `Opening “${label}”`, tone: 'success' })
             router.push(`/notes/${r.id}`)
           } catch (e) {
@@ -184,15 +262,82 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
     let alive = true
     pendingPatchFor(noteId).then((p) => {
       if (!alive || !p) return
+      if (canonicalJson(p.contentJson) === canonicalJson(initialContent) && (p.title === undefined || p.title === initialTitle)) { void removeOutboxItem(p.id); return }
       editor.commands.setContent(p.contentJson as object, false)
-      setTitle(p.title)
-      titleValue.current = p.title
-      setSaveState('offline')
+      if (p.title !== undefined) { setTitle(p.title); titleValue.current = p.title; titleDirty.current = true }
       setSavedAt(new Date(p.updatedAt))
+      if (p.baseRevision === undefined || p.baseRevision === initialRevision) {
+        // Nothing changed on the server since: this editor takes the edit over and saves it now.
+        dirty.current = true
+        void removeOutboxItem(p.id).then(() => persist(true))
+      } else {
+        // The server moved on while this device was offline: let the user choose.
+        conflictRef.current = true
+        setConflict({ revision: initialRevision, title: initialTitle, contentJson: initialContent })
+      }
     })
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor, noteId])
+
+  // Other tabs: follow their saves while this one has nothing unsaved.
+  React.useEffect(() => {
+    if (isTask || readOnly || typeof BroadcastChannel === 'undefined') return
+    const ch = new BroadcastChannel('hkn-note-saves')
+    channel.current = ch
+    ch.onmessage = (ev: MessageEvent<{ noteId: string; revision: number; title: string; contentJson: unknown }>) => {
+      const m = ev.data
+      if (!m || m.noteId !== noteId || m.revision <= revisionRef.current) return
+      if (dirty.current || running.current || pendingJob.current) return // our next save will surface the conflict
+      editorRef.current?.commands.setContent(m.contentJson as object, false)
+      setTitle(m.title)
+      titleValue.current = m.title
+      revisionRef.current = m.revision
+    }
+    return () => { ch.close(); channel.current = null }
+  }, [noteId, isTask, readOnly])
+
+  // The offline outbox replayed this note's edit: continue from the revision it produced.
+  React.useEffect(() => {
+    const onItem = (e: Event) => {
+      const d = (e as CustomEvent<{ kind: string; noteId?: string; revision?: number }>).detail
+      if (d?.kind === 'note-patch' && d.noteId === noteId && typeof d.revision === 'number' && d.revision > revisionRef.current) revisionRef.current = d.revision
+    }
+    window.addEventListener('hkn:synced-item', onItem)
+    return () => window.removeEventListener('hkn:synced-item', onItem)
+  }, [noteId])
+
+  // Leaving the page: save now. A closing tab gets a keepalive request (or the offline outbox if it is too big).
+  const leaveRef = React.useRef({ body, flushNow, keepLocally })
+  leaveRef.current = { body, flushNow, keepLocally }
+  React.useEffect(() => {
+    if (readOnly) return
+    const { body, flushNow, keepLocally } = { body: (p: boolean) => leaveRef.current.body(p), flushNow: () => leaveRef.current.flushNow(), keepLocally: () => leaveRef.current.keepLocally() }
+    const onHide = () => { if (document.visibilityState === 'hidden') flushNow() }
+    const onPageHide = () => {
+      if (!dirty.current || conflictRef.current) return
+      window.clearTimeout(saveTimer.current)
+      const payload = JSON.stringify(body(true))
+      if (!isTask && payload.length < 60_000) {
+        try { void fetch(`/api/notes/${noteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }) } catch { void keepLocally() }
+      } else if (isTask && payload.length < 60_000) {
+        try { void fetch(`/api/tasks/${noteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }) } catch { /* nothing else to try */ }
+      } else if (!isTask) void keepLocally()
+    }
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (dirty.current) { flushNow(); e.preventDefault() }
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+      // Navigating within the app unmounts the editor: send what is unsaved.
+      if (dirty.current && !conflictRef.current) { window.clearTimeout(saveTimer.current); flushNow() }
+    }
+  }, [noteId, isTask, readOnly])
 
   async function uploadFile(file: File) {
     if (!editorRef.current) return
@@ -252,10 +397,41 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
   const onTitle = (v: string) => {
     setTitle(v)
     titleValue.current = v
-    window.clearTimeout(saveTimer.current)
-    saveTimer.current = window.setTimeout(() => persist({ title: v, contentJson: editorRef.current?.getJSON() }, false), 600)
-    window.clearTimeout(processTimer.current)
-    if (!isTask) processTimer.current = window.setTimeout(() => persist({ title: v, contentJson: editorRef.current?.getJSON() }, true), 4000)
+    titleDirty.current = true
+    markDirty()
+  }
+
+  // The AI names untitled notes after processing: adopt that title unless the user has typed one.
+  React.useEffect(() => {
+    if (titleDirty.current || initialTitle === titleValue.current) return
+    setTitle(initialTitle)
+    titleValue.current = initialTitle
+  }, [initialTitle])
+
+  const resolveConflict = async (how: 'load' | 'keep') => {
+    if (!conflict || !editor) return
+    if (how === 'load') {
+      editor.commands.setContent(conflict.contentJson as object, false)
+      setTitle(conflict.title)
+      titleValue.current = conflict.title
+      titleDirty.current = false
+      revisionRef.current = conflict.revision
+      pendingJob.current = null
+      dirty.current = false
+      pendingPatchFor(noteId).then((p) => (p ? removeOutboxItem(p.id) : undefined)).catch(() => undefined)
+      conflictRef.current = false
+      setConflict(null)
+      setSaveState('idle')
+      return
+    }
+    // Keep mine: overwrite; the server keeps the other copy in version history. The stale base
+    // revision is sent on purpose so the server knows there is another copy to keep.
+    forceNext.current = true
+    titleDirty.current = true
+    dirty.current = true
+    conflictRef.current = false
+    setConflict(null)
+    persist(true)
   }
 
   const applyAi = (how: 'replace' | 'insert') => {
@@ -289,6 +465,17 @@ export function NoteEditor({ noteId, target = 'note', initialTitle, initialConte
         <span className={cx('transition', saveState === 'saving' && 'text-fg-2', saveState === 'offline' && 'text-warning')}>{saveState === 'saving' ? '· Saving…' : saveState === 'offline' ? <span className="inline-flex items-center gap-1"><WifiOff className="h-3 w-3" /> Saved on this device{online ? ' · syncing shortly' : ' · syncs when online'}</span> : savedAt ? `· Saved ${relativeTime(savedAt)}` : ''}</span>
         {aiBusy ? <span className="inline-flex items-center gap-1 text-accent"><Spinner className="h-3 w-3" /> AI working…</span> : null}
       </div>
+      {/* Always-present wrapper: the bubble menu below moves its DOM node, so siblings must not be inserted next to it. */}
+      <div>{conflict ? (
+        <div role="alert" data-testid="note-conflict" className="mb-5 rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-[13.5px]">
+          <p className="font-medium">This note changed somewhere else while you were editing.</p>
+          <p className="mt-0.5 text-fg-2">Your edits are still on screen and nothing has been overwritten. Load the latest copy, or keep yours (the other copy stays in Version history).</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" data-testid="conflict-load" onClick={() => resolveConflict('load')} className="rounded-lg border border-border bg-surface px-3 py-1.5 text-[13px] font-medium hover:bg-surface-2">Load latest</button>
+            <button type="button" data-testid="conflict-keep" onClick={() => resolveConflict('keep')} className="rounded-lg bg-fg px-3 py-1.5 text-[13px] font-medium text-bg hover:opacity-90">Keep mine</button>
+          </div>
+        </div>
+      ) : null}</div>
       {summary ? <div className="mb-6">{summary}</div> : null}
 
       {editor ? (

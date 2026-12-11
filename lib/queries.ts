@@ -26,8 +26,9 @@ const live = isNull(schema.notes.deletedAt)
 
 export interface NoteListItem { id: string; contextId: string; title: string; kind: Note['kind']; status: Note['status']; updatedAt: Date; createdAt: Date; favorite: boolean; preview: string; wordCount: number; entities: { id: string; name: string; type: EntityType }[]; source: string; summary: Note['summary']; tags: string[] }
 
-export async function listNotes(contextId: Ctx, opts: { limit?: number; kind?: string; favorite?: boolean; q?: string; researchProjectId?: string; inbox?: boolean; tag?: string } = {}): Promise<NoteListItem[]> {
-  const db = await getDb()
+type ListOpts = { limit?: number; kind?: string; favorite?: boolean; q?: string; researchProjectId?: string; inbox?: boolean; tag?: string; before?: { at: Date; id: string } }
+
+function listConds(contextId: Ctx, opts: ListOpts) {
   const conds = [inCtx(schema.notes.contextId, contextId), live]
   if (opts.tag) conds.push(hasTagSql(opts.tag))
   if (opts.kind) conds.push(eq(schema.notes.kind, opts.kind as Note['kind']))
@@ -35,16 +36,46 @@ export async function listNotes(contextId: Ctx, opts: { limit?: number; kind?: s
   if (opts.researchProjectId) conds.push(eq(schema.notes.researchProjectId, opts.researchProjectId))
   if (opts.q) conds.push(or(ilike(schema.notes.title, `%${opts.q}%`), ilike(schema.notes.contentText, `%${opts.q}%`))!)
   if (opts.inbox) conds.push(or(ne(schema.notes.source, 'editor'), eq(schema.notes.status, 'inbox'), eq(schema.notes.status, 'processing'))!)
+  return conds
+}
+
+/** Only what a list row shows: no documents, no full text. */
+const listColumns = {
+  id: schema.notes.id, contextId: schema.notes.contextId, title: schema.notes.title, kind: schema.notes.kind, status: schema.notes.status,
+  updatedAt: schema.notes.updatedAt, createdAt: schema.notes.createdAt, favorite: schema.notes.favorite, wordCount: schema.notes.wordCount,
+  source: schema.notes.source, summary: schema.notes.summary, tags: schema.notes.tags, manualTags: schema.notes.manualTags,
+  contentText: sql<string>`left(${schema.notes.contentText}, 400)`.as('content_text'),
+}
+
+/** Notes newest first. Pass `before` (the last row's sort date and id) for the next page. */
+export async function listNotes(contextId: Ctx, opts: ListOpts = {}): Promise<NoteListItem[]> {
+  const db = await getDb()
+  const conds = listConds(contextId, opts)
+  const sortCol = opts.inbox ? schema.notes.createdAt : schema.notes.updatedAt
+  if (opts.before) {
+    // Compare at millisecond precision (what the cursor carries) and break ties by id, so no note is skipped or repeated.
+    const ms = sql`date_trunc('milliseconds', ${sortCol})`
+    conds.push(or(sql`${ms} < ${opts.before.at.toISOString()}::timestamptz`, and(sql`${ms} = ${opts.before.at.toISOString()}::timestamptz`, lt(schema.notes.id, opts.before.id)))!)
+  }
   const rows = await db
-    .select()
+    .select(listColumns)
     .from(schema.notes)
     .where(and(...conds))
-    .orderBy(desc(opts.inbox ? schema.notes.createdAt : schema.notes.updatedAt))
+    .orderBy(desc(sortCol), desc(schema.notes.id))
     .limit(opts.limit ?? 100)
   return attachEntities(rows)
 }
 
-export async function attachEntities(rows: Note[]): Promise<NoteListItem[]> {
+/** How many notes match (for the header), independent of paging. */
+export async function countNotes(contextId: Ctx, opts: ListOpts = {}): Promise<number> {
+  const db = await getDb()
+  const r = await db.select({ n: sql<number>`count(*)::int` }).from(schema.notes).where(and(...listConds(contextId, opts)))
+  return Number(r[0]?.n ?? 0)
+}
+
+type ListRow = Pick<Note, 'id' | 'contextId' | 'title' | 'kind' | 'status' | 'updatedAt' | 'createdAt' | 'favorite' | 'wordCount' | 'source' | 'summary' | 'tags' | 'manualTags' | 'contentText'>
+
+export async function attachEntities(rows: ListRow[]): Promise<NoteListItem[]> {
   const db = await getDb()
   const ids = rows.map((r) => r.id)
   const mentions = ids.length

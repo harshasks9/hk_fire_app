@@ -129,7 +129,7 @@ async function run(meetingId: string, ownerName: string, notebookId: string | nu
   const md = `${body}\n\n## Transcript\n\n${transcriptToText(named, { times: stats.durationHint != null })}`
   const doc = markdownToDoc(md)
   const text = docToText(doc)
-  await db.update(schema.notes).set({ title: structure.title, contentJson: doc, contentText: text, wordCount: wordCount(text), status: 'processing', processingError: null, updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
+  await db.update(schema.notes).set({ title: structure.title, contentJson: doc, contentText: text, wordCount: wordCount(text), status: 'processing', processingError: null, revision: sql`${schema.notes.revision} + 1`, updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
   await db.update(schema.meetings).set({ title: structure.title, durationSeconds, status: 'completed', endsAt: m.endsAt ?? (durationSeconds ? new Date(m.startsAt.getTime() + durationSeconds * 1000) : new Date(m.startsAt.getTime() + 30 * 60000)), updatedAt: new Date() }).where(eq(schema.meetings.id, meetingId))
   if (tr) await db.update(schema.transcripts).set({ segments: named, text: transcriptToText(named), speakerMap }).where(eq(schema.transcripts.id, tr.id))
   else await db.insert(schema.transcripts).values({ id: uid('tr'), meetingId, segments: named, text: transcriptToText(named), speakerMap, source: 'upload', durationSeconds })

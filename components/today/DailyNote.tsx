@@ -8,7 +8,7 @@ import { Button, useToast } from '@/components/ui'
 import { api } from '@/lib/client'
 
 /** The day's journal, edited in place. Nothing exists in the database until the first entry is started. */
-export function DailyNote({ day, isToday, note, contextName }: { day: string; isToday: boolean; note: { id: string; title: string; contentJson: unknown } | null; contextName: string }) {
+export function DailyNote({ day, isToday, note, contextName }: { day: string; isToday: boolean; note: { id: string; title: string; contentJson: unknown; revision: number } | null; contextName: string }) {
   const router = useRouter()
   const toast = useToast()
   const [busy, setBusy] = React.useState(false)
@@ -25,7 +25,7 @@ export function DailyNote({ day, isToday, note, contextName }: { day: string; is
   }
   return (
     <div className="-mx-2 rounded-xl border border-border px-4 pb-3 pt-1 sm:px-5">
-      <NoteEditor key={note.id} noteId={note.id} initialTitle={note.title} initialContent={note.contentJson} placeholder="How did the day go? Mention people, numbers and decisions and they will be filed." meta={<Link href={`/notes/${note.id}`} className="inline-flex items-center gap-1 hover:text-fg">Open as a note <ArrowUpRight className="h-3 w-3" /></Link>} />
+      <NoteEditor key={note.id} noteId={note.id} initialTitle={note.title} initialRevision={note.revision} initialContent={note.contentJson} placeholder="How did the day go? Mention people, numbers and decisions and they will be filed." meta={<Link href={`/notes/${note.id}`} className="inline-flex items-center gap-1 hover:text-fg">Open as a note <ArrowUpRight className="h-3 w-3" /></Link>} />
     </div>
   )
 }
