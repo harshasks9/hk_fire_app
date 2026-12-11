@@ -127,7 +127,7 @@ export async function resetUserPassword(userId: string, actor: { id: string; nam
   const u = (await db.select().from(schema.users).where(eq(schema.users.id, userId)))[0]
   if (!u) throw new Error('User not found')
   const pw = temporaryPassword()
-  await db.update(schema.users).set({ passwordHash: hashPassword(pw) }).where(eq(schema.users.id, userId))
+  await db.update(schema.users).set({ passwordHash: hashPassword(pw), tokenVersion: sql`${schema.users.tokenVersion} + 1` }).where(eq(schema.users.id, userId))
   await logAdminEvent(actor, 'user.reset-password', { type: 'user', id: userId, name: u.name })
   return pw
 }

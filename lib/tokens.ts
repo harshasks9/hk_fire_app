@@ -35,6 +35,8 @@ export async function resolveToken(secret: string | null | undefined) {
   if (!t) return null
   const nb = (await db.select().from(schema.notebooks).where(eq(schema.notebooks.id, t.notebookId)))[0]
   if (!nb || nb.status !== 'active') return null
+  const owner = (await db.select({ status: schema.users.status }).from(schema.users).where(eq(schema.users.id, t.userId)))[0]
+  if (!owner || owner.status !== 'active') return null
   await db.update(schema.apiTokens).set({ lastUsedAt: new Date() }).where(eq(schema.apiTokens.id, t.id))
   return { token: t, notebook: nb }
 }

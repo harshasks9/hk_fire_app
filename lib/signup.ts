@@ -12,7 +12,7 @@ import { ensureDefaultContexts } from './seed/run'
 import { findUserByEmail, logAdminEvent, normalizeEmail } from './notebooks'
 import { getPlatformSettings, appUrl } from './platform'
 import { issueAuthToken, consumeAuthToken } from './auth-tokens'
-import { sendEmail, verifyEmailMessage, resetPasswordMessage, emailConfigured, type EmailResult } from './email'
+import { sendEmail, verifyEmailMessage, resetPasswordMessage, emailConfigured, revealLinksToCaller, type EmailResult } from './email'
 import type { Notebook, User } from './db/schema'
 
 export const PASSWORD_MIN = 8
@@ -91,7 +91,7 @@ export async function sendVerification(user: User, origin?: string): Promise<{ e
   const { token } = await issueAuthToken(user.id, 'verify')
   const link = `${appUrl(origin)}/api/auth/verify?token=${token}`
   const email = await sendEmail(verifyEmailMessage({ to: user.email, name: user.name, link, productName: settings.productName }), { productName: settings.productName })
-  return { email, link: emailConfigured() && email.sent ? undefined : link }
+  return { email, link: (emailConfigured() && email.sent) || !revealLinksToCaller() ? undefined : link }
 }
 
 /** Mark the token's user verified. Returns the user, or null for an unknown/used/expired token. */
@@ -113,7 +113,7 @@ export async function requestPasswordReset(emailRaw: string, origin?: string): P
   const { token } = await issueAuthToken(user.id, 'reset')
   const link = `${appUrl(origin)}/reset/${token}`
   const sent = await sendEmail(resetPasswordMessage({ to: email, name: user.name, link, productName: settings.productName }), { productName: settings.productName })
-  return { email: sent, link: emailConfigured() && sent.sent ? undefined : link }
+  return { email: sent, link: (emailConfigured() && sent.sent) || !revealLinksToCaller() ? undefined : link }
 }
 
 /** Set a new password from a reset token, invalidating every existing session. */

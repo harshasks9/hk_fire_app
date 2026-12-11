@@ -81,7 +81,7 @@ All optional. Copy `.env.example` to `.env.local`.
 | `AI_PROVIDER` | Force `anthropic`, `gemini` or `local`. Default: first configured key, else local. |
 | `USER_NAME` | Name used in greetings and as the default task owner (default `Harsha`). |
 | `HOME_COMPANY` | Your employer, excluded from "customer" counts in insights (default `Google Cloud`). |
-| `CRON_SECRET` | Protects `/api/cron/daily-brief` (runs nightly via `vercel.json`). |
+| `CRON_SECRET` | Protects `/api/cron/daily-brief` (runs nightly via `vercel.json`). **Required on hosted deployments for the nightly insights and brief**: without it the endpoint only purges old trash and never spends model calls. Also unlocks `/api/health?probe=ai` for monitors. |
 
 ## Architecture
 
@@ -207,7 +207,7 @@ The same deployment can be a multi-tenant product with self-service accounts. Ev
 - **Sessions** — cookies carry a token version; *Sign out everywhere else* (Settings → Account) and password resets invalidate older cookies at once.
 - **People** — Settings → *People*: the owner invites by email (sent through Resend when configured, otherwise a link to copy), revokes invitations, changes roles and removes members.
 - **Account deletion** — Settings → Account → *Delete my account*: an owner takes the whole notebook with them; a member just leaves. Password and typing DELETE are required.
-- **Email** — `RESEND_API_KEY` + `EMAIL_FROM` send verification, reset and invitation emails. Without them every link is shown on screen and logged, so local development needs no mail provider.
+- **Email** — `RESEND_API_KEY` + `EMAIL_FROM` send verification, reset and invitation emails. Without them the message is logged; on a local development server the link is also shown on screen. Hosted deployments never return reset or verification links to the browser (that would let anyone reset any account) — use the admin console's *reset password* instead.
 - **Platform admin** — `/admin` has four tabs: *Overview* (sign-ups, active notebooks, integrations, audit log), *Notebooks* (enter, disable, delete, invite), *People* (search every account; confirm email, reset password, sign out everywhere, disable, remove) and *Settings* (registration open / invite only / closed, require verification, offer sample data, product name, support email, announcement banner).
 - **Onboarding** — a first-week checklist on Home for fresh notebooks, the announcement banner and the verification banner in the app shell.
 - **No demo data** — a fresh install starts with an empty Primary notebook. Installations that were seeded with the demo dataset have it removed once, automatically, on the first request after upgrading; everything the owner wrote stays. Sample data is only ever loaded on request (the sign-up checkbox or Settings → *Reset to sample data*) and can be removed again from Settings → Data.
@@ -221,6 +221,13 @@ One deployment can host many private notebooks. The first account (the owner) is
 - The **audit log** records every administrative action; the usage cards show notes and AI calls per notebook.
 
 Every query, page, API and background job is scoped to one notebook: contexts belong to a notebook, so a user of notebook B gets *not found* for anything in notebook A, including search and Ask. Sign-in is email + password (leave the email blank to sign in as the owner with `APP_PASSWORD`, or set your own password in Settings → Account).
+
+## Security notes
+
+- Attachments are served with `X-Content-Type-Options: nosniff` and a sandboxing CSP; only passive media (images, audio, video, PDF, plain text) display inline. HTML, SVG and everything else download.
+- Changing your sign-in email or password requires your current password and signs out every other session; the old address is notified of an email change.
+- New deployments are invite-only by default (Admin → Platform settings to open sign-ups).
+- Capture tokens stop working when their user is disabled.
 
 ## Platform features
 

@@ -12,6 +12,8 @@ export function AccountSection({ name: initialName, email: initialEmail, role, n
   const [name, setName] = React.useState(initialName)
   const [email, setEmail] = React.useState(initialEmail ?? '')
   const [current, setCurrent] = React.useState('')
+  const [emailPw, setEmailPw] = React.useState('')
+  const emailChanged = email.trim().toLowerCase() !== (initialEmail ?? '').toLowerCase()
   const [next, setNext] = React.useState('')
   const [busy, setBusy] = React.useState<string | null>(null)
   const [deleting, setDeleting] = React.useState(false)
@@ -28,14 +30,14 @@ export function AccountSection({ name: initialName, email: initialEmail, role, n
         <label className="text-[13.5px] text-fg-2">Your name</label>
         <div className="flex gap-2"><Input value={name} onChange={(e) => setName(e.target.value)} className="max-w-xs" /><Button loading={busy === 'name'} onClick={() => save('name', { name }, 'Name saved')}>Save</Button></div>
         <label className="text-[13.5px] text-fg-2">Email (sign-in)</label>
-        <div className="flex flex-wrap items-center gap-2"><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="max-w-xs" /><Button loading={busy === 'email'} onClick={() => save('email', { email }, 'Email saved')}>Save</Button>{authEnabled && initialEmail ? (verified ? <span className="inline-flex items-center gap-1 text-[12.5px] text-success"><MailCheck className="h-3.5 w-3.5" /> confirmed</span> : <Button size="sm" variant="ghost" loading={busy === 'resend'} onClick={async () => { setBusy('resend'); try { const r = await api<{ sent: boolean; link: string | null }>('/api/auth/resend', { method: 'POST' }); toast.push({ text: r.sent ? 'Confirmation email sent' : r.link ? `Email is not configured here; open this link: ${r.link}` : 'Could not send right now', tone: r.sent ? 'success' : 'neutral' }) } catch (e) { toast.push({ text: String(e), tone: 'danger' }) } finally { setBusy(null) } }}>Not confirmed · resend</Button>) : null}</div>
+        <div className="flex flex-wrap items-center gap-2"><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="max-w-xs" />{authEnabled && emailChanged ? <Input type="password" value={emailPw} onChange={(e) => setEmailPw(e.target.value)} placeholder="Current password" autoComplete="current-password" className="max-w-[180px]" data-testid="email-current-password" /> : null}<Button loading={busy === 'email'} disabled={!emailChanged || (authEnabled && !emailPw)} onClick={() => save('email', { email, currentPassword: emailPw }, 'Email saved. Other devices were signed out.').then(() => setEmailPw(''))}>Save</Button>{authEnabled && initialEmail ? (verified ? <span className="inline-flex items-center gap-1 text-[12.5px] text-success"><MailCheck className="h-3.5 w-3.5" /> confirmed</span> : <Button size="sm" variant="ghost" loading={busy === 'resend'} onClick={async () => { setBusy('resend'); try { const r = await api<{ sent: boolean; link: string | null }>('/api/auth/resend', { method: 'POST' }); toast.push({ text: r.sent ? 'Confirmation email sent' : r.link ? `Email is not configured here; open this link: ${r.link}` : 'Could not send right now', tone: r.sent ? 'success' : 'neutral' }) } catch (e) { toast.push({ text: String(e), tone: 'danger' }) } finally { setBusy(null) } }}>Not confirmed · resend</Button>) : null}</div>
         <label className="text-[13.5px] text-fg-2">Password</label>
         <div>
           {authEnabled ? (
             <div className="flex flex-wrap items-center gap-2">
               <Input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={hasPassword ? 'Current password' : 'Current (or APP_PASSWORD)'} className="max-w-[190px]" />
               <Input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder="New password (8+)" className="max-w-[190px]" />
-              <Button loading={busy === 'pw'} disabled={next.length < 8} onClick={() => save('pw', { currentPassword: current, newPassword: next }, 'Password changed').then(() => { setCurrent(''); setNext('') })}><KeyRound className="h-3.5 w-3.5" /> Change</Button>
+              <Button loading={busy === 'pw'} disabled={next.length < 8} onClick={() => save('pw', { currentPassword: current, newPassword: next }, 'Password changed. Other devices were signed out.').then(() => { setCurrent(''); setNext('') })}><KeyRound className="h-3.5 w-3.5" /> Change</Button>
             </div>
           ) : <span className="text-[13.5px] text-fg-2">Open access. Set <code className="rounded bg-surface-2 px-1">APP_PASSWORD</code> on the server to require sign-in; then every notebook gets its own accounts.</span>}
         </div>
