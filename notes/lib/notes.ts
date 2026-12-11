@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm'
 import { after } from 'next/server'
 import { getDb, schema } from './db'
 import { docToText, markdownToDoc } from './markdown'
-import { uid, wordCount } from './util'
+import { canonicalJson, uid, wordCount } from './util'
 import { processNote, deleteDerived } from './pipeline'
 import type { NoteKind } from './db/schema'
 import { normalizeTags } from './tags'
@@ -34,14 +34,37 @@ export function scheduleProcessing(noteId: string) {
   }
 }
 
-export async function updateNote(id: string, patch: { title?: string; contentJson?: unknown; favorite?: boolean; privacy?: 'normal' | 'private' | 'ai_excluded'; researchProjectId?: string | null; kind?: NoteKind; status?: 'inbox' | 'processed' | 'archived'; manualTags?: string[]; tags?: string[] }, opts: { process?: boolean } = {}) {
+export interface NoteConflict { conflict: true; revision: number; title: string; contentJson: unknown; updatedAt: string }
+export interface NoteSaved { conflict?: false; revision: number }
+
+/**
+  Update a note. Content and title edits bump `revision`. When `baseRevision`
+  is given (the editor always sends it) and the note has changed since, nothing
+  is written and the current server copy comes back as a conflict — unless
+  `force` is set, in which case the other copy is kept in version history first.
+*/
+export async function updateNote(id: string, patch: { title?: string; contentJson?: unknown; favorite?: boolean; privacy?: 'normal' | 'private' | 'ai_excluded'; researchProjectId?: string | null; kind?: NoteKind; status?: 'inbox' | 'processed' | 'archived'; manualTags?: string[]; tags?: string[] }, opts: { process?: boolean; baseRevision?: number; force?: boolean } = {}): Promise<NoteSaved | NoteConflict> {
   const db = await getDb()
-  if (opts.process && patch.contentJson !== undefined) {
-    // Version history: the state before the first processed edit is kept as the original.
+  const editsContent = patch.contentJson !== undefined || patch.title !== undefined
+  if (editsContent) {
+    const cur = (await db.select({ revision: schema.notes.revision, title: schema.notes.title, contentJson: schema.notes.contentJson, updatedAt: schema.notes.updatedAt }).from(schema.notes).where(eq(schema.notes.id, id)))[0]
+    if (cur && typeof opts.baseRevision === 'number' && cur.revision !== opts.baseRevision) {
+      // A replay of a save that already landed (retry, offline outbox, keepalive): nothing to decide.
+      const same = (patch.contentJson === undefined || canonicalJson(patch.contentJson) === canonicalJson(cur.contentJson)) && (patch.title === undefined || patch.title === cur.title)
+      if (same) return { revision: cur.revision }
+      if (!opts.force) return { conflict: true, revision: cur.revision, title: cur.title, contentJson: cur.contentJson, updatedAt: cur.updatedAt.toISOString() }
+      // Overwriting someone else's newer copy: keep it recoverable.
+      const { snapshotNote } = await import('./versions')
+      await snapshotNote(id, 'conflict').catch(() => undefined)
+    }
+  }
+  if (patch.contentJson !== undefined) {
+    // Version history: before the very first edit, keep what the note looked like (captures, imports, meetings).
     const { ensureOriginalVersion } = await import('./versions')
     await ensureOriginalVersion(id).catch(() => undefined)
   }
   const set: Record<string, unknown> = { updatedAt: new Date() }
+  if (editsContent) set.revision = sql`${schema.notes.revision} + 1`
   if (patch.title !== undefined) set.title = patch.title
   if (patch.contentJson !== undefined) {
     let doc = patch.contentJson
@@ -61,7 +84,7 @@ export async function updateNote(id: string, patch: { title?: string; contentJso
   if (patch.status !== undefined) set.status = patch.status
   if (patch.manualTags !== undefined) set.manualTags = normalizeTags(patch.manualTags).slice(0, 30)
   if (patch.tags !== undefined) set.tags = normalizeTags(patch.tags).slice(0, 30)
-  await db.update(schema.notes).set(set).where(eq(schema.notes.id, id))
+  const written = (await db.update(schema.notes).set(set).where(eq(schema.notes.id, id)).returning({ revision: schema.notes.revision }))[0]
   if (opts.process && patch.contentJson !== undefined) {
     // Version history: a processed save is a natural checkpoint.
     const { snapshotNote } = await import('./versions')
@@ -75,6 +98,17 @@ export async function updateNote(id: string, patch: { title?: string; contentJso
       scheduleProcessing(id)
     }
   }
+  return { revision: written?.revision ?? 0 }
+}
+
+/** Concatenate two TipTap documents block by block. */
+export function appendDoc(base: unknown, extra: unknown): { type: 'doc'; content: unknown[] } {
+  const blocks = (d: unknown): unknown[] => {
+    const c = (d as { content?: unknown[] } | null)?.content
+    return Array.isArray(c) ? c.filter((n) => !(n && (n as { type?: string }).type === 'paragraph' && !(n as { content?: unknown[] }).content?.length)) : []
+  }
+  const content = [...blocks(base), ...blocks(extra)]
+  return { type: 'doc', content: content.length ? content : [{ type: 'paragraph' }] }
 }
 
 async function hasLinkRows(noteId: string): Promise<boolean> {
@@ -121,10 +155,12 @@ export async function createMeetingWithNote(input: { contextId: string; title: s
       const transcriptText0 = input.transcript?.map((s) => `${s.speaker}: ${s.text}`).join('\n') ?? ''
       const md0 = [input.notesMarkdown?.trim(), transcriptText0 ? `## Transcript\n\n${transcriptText0}` : ''].filter(Boolean).join('\n\n')
       const prev = (await db.select().from(schema.notes).where(eq(schema.notes.id, existing.noteId)))[0]
-      const merged = [prev?.contentText ? docToText(prev.contentJson) : '', md0].filter(Boolean).join('\n\n')
-      const doc = markdownToDoc(merged)
+      // Append the capture as new blocks; the prep notes keep their headings, images, tables and links.
+      const { snapshotNote } = await import('./versions')
+      if (prev?.contentText.trim()) await snapshotNote(existing.noteId, 'manual').catch(() => undefined)
+      const doc = appendDoc(prev?.contentJson, markdownToDoc(md0))
       const text = docToText(doc)
-      await db.update(schema.notes).set({ contentJson: doc, contentText: text, wordCount: wordCount(text), updatedAt: new Date() }).where(eq(schema.notes.id, existing.noteId))
+      await db.update(schema.notes).set({ contentJson: doc, contentText: text, wordCount: wordCount(text), revision: sql`${schema.notes.revision} + 1`, updatedAt: new Date() }).where(eq(schema.notes.id, existing.noteId))
       if (input.transcript?.length) await db.insert(schema.transcripts).values({ id: uid('tr'), meetingId: existing.id, segments: input.transcript, text: transcriptText0, source: 'live' })
       return { meetingId: existing.id, noteId: existing.noteId }
     }

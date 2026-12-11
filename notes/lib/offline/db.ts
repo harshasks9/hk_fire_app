@@ -9,7 +9,7 @@
 export interface OutboxBase { id: string; createdAt: number; updatedAt: number; attempts: number; error?: string; contextId?: string }
 export interface CaptureItem extends OutboxBase { kind: 'capture'; text: string; files: File[] }
 export interface NoteCreateItem extends OutboxBase { kind: 'note-create'; title: string; markdown: string }
-export interface NotePatchItem extends OutboxBase { kind: 'note-patch'; noteId: string; title: string; contentJson: unknown }
+export interface NotePatchItem extends OutboxBase { kind: 'note-patch'; noteId: string; title?: string; contentJson: unknown; baseRevision?: number; conflict?: boolean }
 export type OutboxItem = CaptureItem | NoteCreateItem | NotePatchItem
 
 const DB = 'hkn-offline'

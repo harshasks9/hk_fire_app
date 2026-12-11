@@ -35,6 +35,7 @@ export default async function NotePage({ params, searchParams }: { params: Promi
       <NoteEditor
         noteId={d.note.id}
         initialTitle={d.note.title}
+        initialRevision={d.note.revision}
         initialContent={d.note.contentJson}
         highlight={highlight}
         meta={<>{meta.map((m, i) => <span key={i} className="inline-flex items-center gap-2">{i > 0 ? <span className="text-border-2">·</span> : null}{m}</span>)}{d.note.status === 'processing' ? <Badge tone="accent">AI processing</Badge> : null}</>}

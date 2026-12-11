@@ -18,7 +18,8 @@ export async function ensureOriginalVersion(noteId: string): Promise<void> {
   if (!note || !note.contentText.trim()) return
   await snapshotNote(noteId, 'original')
 }
-const MIN_GAP_MS = 60_000
+/** Processed saves within this window of the newest snapshot update it in place; the window does not slide. */
+const COALESCE_MS = 5 * 60_000
 
 /** Write a snapshot unless the content is unchanged or the last snapshot is younger than a minute (restores and imports always snapshot). */
 export async function snapshotNote(noteId: string, reason: NoteVersion['reason'] = 'save'): Promise<boolean> {
@@ -27,9 +28,9 @@ export async function snapshotNote(noteId: string, reason: NoteVersion['reason']
   if (!note) return false
   const latest = (await db.select().from(schema.noteVersions).where(eq(schema.noteVersions.noteId, noteId)).orderBy(desc(schema.noteVersions.createdAt)).limit(1))[0]
   if (latest && latest.title === note.title && latest.contentText === note.contentText) return false
-  if (reason === 'save' && latest && latest.reason === 'save' && Date.now() - latest.createdAt.getTime() < MIN_GAP_MS) {
-    // Coalesce rapid saves into the latest snapshot.
-    await db.update(schema.noteVersions).set({ title: note.title, contentJson: note.contentJson, contentText: note.contentText, wordCount: note.wordCount, createdAt: new Date() }).where(eq(schema.noteVersions.id, latest.id))
+  if (reason === 'save' && latest && latest.reason === 'save' && Date.now() - latest.createdAt.getTime() < COALESCE_MS) {
+    // Coalesce rapid saves into the latest snapshot, keeping its start time so a long session still leaves a trail.
+    await db.update(schema.noteVersions).set({ title: note.title, contentJson: note.contentJson, contentText: note.contentText, wordCount: note.wordCount }).where(eq(schema.noteVersions.id, latest.id))
     return true
   }
   await db.insert(schema.noteVersions).values({ id: uid('ver'), noteId, title: note.title, contentJson: note.contentJson, contentText: note.contentText, wordCount: note.wordCount, reason })
@@ -60,8 +61,14 @@ export async function restoreVersion(noteId: string, versionId: string): Promise
   const v = await getVersion(noteId, versionId)
   if (!v) return false
   await snapshotNote(noteId, 'restore')
-  const text = docToText(v.contentJson)
-  await db.update(schema.notes).set({ title: v.title, contentJson: v.contentJson, contentText: text, wordCount: wordCount(text), updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
+  let doc = v.contentJson
+  const row = (await db.select({ contextId: schema.notes.contextId }).from(schema.notes).where(eq(schema.notes.id, noteId)))[0]
+  if (row) {
+    const { syncNoteLinks } = await import('./links')
+    doc = (await syncNoteLinks(noteId, row.contextId, doc)).doc
+  }
+  const text = docToText(doc)
+  await db.update(schema.notes).set({ title: v.title, contentJson: doc, contentText: text, wordCount: wordCount(text), revision: sql`${schema.notes.revision} + 1`, updatedAt: new Date() }).where(eq(schema.notes.id, noteId))
   await deleteDerived(noteId)
   scheduleProcessing(noteId)
   return true

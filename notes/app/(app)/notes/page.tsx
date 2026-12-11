@@ -1,7 +1,7 @@
 import { Page } from '@/components/shell/AppShell'
 import { PageHeader, EmptyState, LinkTabs } from '@/components/ui'
 import { getActiveScope } from '@/lib/context'
-import { listNotes } from '@/lib/queries'
+import { countNotes, listNotes } from '@/lib/queries'
 import { NoteRow } from '@/components/entities'
 import { NewNoteButton } from '@/components/notes/NewNoteButton'
 import { NewFromTemplateButton } from '@/components/notes/TemplatePicker'
@@ -13,16 +13,30 @@ import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
 
-export default async function NotesPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string; tag?: string }> }) {
-  const { view = 'all', q, tag } = await searchParams
+const PAGE = 100
+
+export default async function NotesPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string; tag?: string; before?: string }> }) {
+  const { view = 'all', q, tag, before } = await searchParams
   const scope = await getActiveScope()
   const ctx = { id: scope.ids, name: scope.label }
-  const notes = await listNotes(ctx.id, { limit: 200, favorite: view === 'favorites', kind: view === 'meetings' ? 'meeting' : view === 'voice' ? 'voice' : view === 'documents' ? 'document' : undefined, q, tag })
-  const topTags = await listTags(scope.ids, { limit: 18 })
+  const filter = { favorite: view === 'favorites', kind: view === 'meetings' ? 'meeting' : view === 'voice' ? 'voice' : view === 'documents' ? 'document' : undefined, q, tag }
+  const [beforeAt, beforeId] = (before ?? '').split('~')
+  const beforeDate = beforeAt && beforeId && !Number.isNaN(Date.parse(beforeAt)) ? new Date(beforeAt) : undefined
+  const [notes, total, topTags] = await Promise.all([listNotes(ctx.id, { ...filter, limit: PAGE, before: beforeDate && beforeId ? { at: beforeDate, id: beforeId } : undefined }), countNotes(ctx.id, filter), listTags(scope.ids, { limit: 18 })])
   const groups = groupByDay(notes)
+  const pageHref = (b?: string) => {
+    const p = new URLSearchParams()
+    if (view !== 'all') p.set('view', view)
+    if (q) p.set('q', q)
+    if (tag) p.set('tag', tag)
+    if (b) p.set('before', b)
+    const s = p.toString()
+    return s ? `/notes?${s}` : '/notes'
+  }
+  const last = notes[notes.length - 1]
   return (
     <Page>
-      <PageHeader title="Notes" subtitle={`${notes.length} in ${ctx.name}`} actions={<div className="flex flex-wrap gap-2"><UploadDocumentsButton /><NewFromTemplateButton /><NewNoteButton /></div>}>
+      <PageHeader title="Notes" subtitle={`${total} in ${ctx.name}${beforeDate ? ` · older than ${beforeDate.toLocaleDateString()}` : ''}`} actions={<div className="flex flex-wrap gap-2"><UploadDocumentsButton /><NewFromTemplateButton /><NewNoteButton /></div>}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <LinkTabs active={view} tabs={[{ id: 'all', label: 'All', href: '/notes' }, { id: 'favorites', label: 'Favorites', href: '/notes?view=favorites' }, { id: 'meetings', label: 'Meetings', href: '/notes?view=meetings' }, { id: 'voice', label: 'Voice', href: '/notes?view=voice' }, { id: 'documents', label: 'Documents', href: '/notes?view=documents' }]} className="flex-1" />
           <NotesFilter initial={q ?? ''} view={view} tag={tag} />
@@ -45,6 +59,12 @@ export default async function NotesPage({ searchParams }: { searchParams: Promis
           </section>
         ))
       )}
+      {beforeDate || (notes.length === PAGE && last) ? (
+        <nav className="mb-8 flex items-center justify-between text-[13px]" aria-label="Pages">
+          {beforeDate ? <Link href={pageHref()} className="text-fg-2 hover:text-accent">← Newest</Link> : <span />}
+          {notes.length === PAGE && last ? <Link href={pageHref(`${new Date(last.updatedAt).toISOString()}~${last.id}`)} data-testid="notes-older" className="text-fg-2 hover:text-accent">Older notes →</Link> : null}
+        </nav>
+      ) : null}
     </Page>
   )
 }
