@@ -1,18 +1,28 @@
 {
-  "name": "hk-fire-research",
+  "name": "freedom-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Forensic memoranda on listed alternative asset managers — plain static pages behind a shared key.",
+  "description": "The ₹10 Lakh Freedom Portfolio — a tax-aware Monte Carlo retirement planner for a four-fund Indian mutual fund SWP.",
   "type": "module",
-  "engines": {
-    "node": ">=22.6"
-  },
+  "engines": { "node": ">=22.6" },
   "scripts": {
-    "build": "node --experimental-strip-types --disable-warning=ExperimentalWarning build.ts",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test memos/memos.test.ts gate.test.ts site.test.ts",
-    "serve": "npm run build && node --experimental-strip-types --disable-warning=ExperimentalWarning serve.ts"
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@vercel/functions": "^3.9.8"
+    "@vercel/functions": "^3.9.8",
+    "echarts": "^5.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
   }
 }

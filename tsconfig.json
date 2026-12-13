@@ -1,15 +1,17 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "lib": ["es2022", "dom", "dom.iterable"],
+    "lib": ["es2022", "dom", "dom.iterable", "webworker"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,
+    "jsx": "react-jsx",
     "skipLibCheck": true,
-    "types": ["node"]
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "vite/client"]
   },
-  "include": ["*.ts", "memos/*.ts"],
-  "exclude": ["node_modules", "dist", "villa"]
+  "include": ["src", "tests", "middleware.ts"]
 }
