@@ -56,6 +56,8 @@ export interface Plan {
   gridPaths: number
   // pre-retirement inflation used to express today's money in Jan-2029 rupees
   preRetInflation: number
+  // user-verified corrections to fund facts / model fields (e.g. TER from a factsheet)
+  fundOverrides: Record<string, Partial<import('./funds.ts').FundModel>>
   // display
   realView: boolean
 }
@@ -84,13 +86,15 @@ export const DEFAULT_PLAN: Plan = {
   legacyMultiple: 2,
   confidence: 0.95,
   corpus: 0, // 0 = use the solved recommendation
+  // Default = the optimiser's choice under the default assumptions (seed 20290101, 400 training
+  // paths, validated on an independent seed). Re-run on page 04; nothing here is hand-picked.
   portfolio: [
-    { fundId: 'uti-nifty50', weight: 0.5 },
-    { fundId: 'ppfas-flexi', weight: 0.25 },
-    { fundId: 'icici-multiasset', weight: 0.1 },
-    { fundId: 'kotak-arb', weight: 0.15 },
+    { fundId: 'mo-nifty500', weight: 0.5 },
+    { fundId: 'ppfas-flexi', weight: 0.15 },
+    { fundId: 'nippon-goldsavings', weight: 0.2 },
+    { fundId: 'icici-moneymkt', weight: 0.15 },
   ],
-  liquidityFundId: 'kotak-arb',
+  liquidityFundId: 'icici-moneymkt',
   reserveMonths: null,
   strategy: DEFAULT_STRATEGY,
   bom: true,
@@ -111,6 +115,7 @@ export const DEFAULT_PLAN: Plan = {
   paths: 10000,
   gridPaths: 2000,
   preRetInflation: 0.06,
+  fundOverrides: {},
   realView: true,
 }
 

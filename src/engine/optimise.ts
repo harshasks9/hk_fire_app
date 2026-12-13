@@ -90,7 +90,7 @@ export function fastEval(b: Bank, idx: number[], w: number[], c: number, legacy:
   return { fi: quantile(fi, c), preserve: quantile(pr, c), legacyFeasible: feas / N }
 }
 
-export interface OptCandidate { holdings: Holding[]; train: number; valid?: number; robust?: number; scenarios?: number[]; equity: number }
+export interface OptCandidate { holdings: Holding[]; train: number; trainPreserve: number; valid?: number; robust?: number; scenarios?: number[]; equity: number; reserveMonths: number }
 
 export interface OptResult {
   combosScreened: number
@@ -98,6 +98,8 @@ export interface OptResult {
   topCombos: { ids: string[]; train: number }[]
   finalists: OptCandidate[]
   chosen: OptCandidate
+  /** Best screened mix if the objective were real-capital preservation instead. */
+  preserveBest: OptCandidate
   scenarioLabels: string[]
   note: string
 }
@@ -106,7 +108,14 @@ function equityOf(ids: string[], w: number[]) {
   return ids.reduce((s, id, j) => s + w[j] * fundEquityShare(FUND_BY_ID[id]), 0)
 }
 
-export function optimise(plan: Plan, N = 400, progress?: (msg: string, frac: number) => void, maxDiversifier = 0.25): OptResult {
+/** Policy caps: gold's long-run real return is highly uncertain, so a single gold fund is capped. */
+export const GOLD_CAP = 0.2
+export const DIVERSIFIER_CAP = 0.5
+export const MAX_RESERVE_MONTHS = 60
+/** Reference corpus for converting liquidity weight to months of withdrawals during screening (30× annual need). */
+export const REF_MULTIPLE = 30
+
+export function optimise(plan: Plan, N = 400, progress?: (msg: string, frac: number) => void): OptResult {
   const c = plan.confidence
   const allIds = Array.from(new Set([...ROLE_UNIVERSE.core, ...ROLE_UNIVERSE.growth, ...ROLE_UNIVERSE.diversifier, ...ROLE_UNIVERSE.liquidity])).filter((id) => FUND_BY_ID[id]?.openForLumpSum)
   const pos = (id: string) => allIds.indexOf(id)
@@ -115,7 +124,7 @@ export function optimise(plan: Plan, N = 400, progress?: (msg: string, frac: num
   progress?.('Generating training paths', 0)
   const train = buildBank(plan, allIds, N, trainSeed, plan.model, plan.cma)
   // ---- stage 1: fund choice with neutral role weights
-  const baseW = [0.5, 0.15, 0.1, 0.25]
+  const baseW = [0.5, 0.2, 0.2, 0.1]
   const combos: { ids: string[]; train: number }[] = []
   const R = ROLE_UNIVERSE
   const total = R.core.length * R.growth.length * R.diversifier.length * R.liquidity.length
@@ -135,18 +144,21 @@ export function optimise(plan: Plan, N = 400, progress?: (msg: string, frac: num
   let ws = 0
   for (let ci = 0; ci < top.length; ci++) {
     const ids = top[ci].ids
-    for (let a = 0.2; a <= 0.801; a += 0.05) for (let g = 0.05; g <= 0.351; g += 0.05) for (let d = 0.05; d <= maxDiversifier + 0.001; d += 0.05) {
+    const dCap = FUND_BY_ID[ids[2]].weights.gold ? GOLD_CAP : DIVERSIFIER_CAP
+    const lMax = MAX_RESERVE_MONTHS / (12 * REF_MULTIPLE)
+    for (let a = 0.2; a <= 0.901; a += 0.05) for (let g = 0.05; g <= 0.401; g += 0.05) for (let d = 0.05; d <= dCap + 0.001; d += 0.05) {
       const l = 1 - a - g - d
-      if (l < 0.05 - 1e-9 || l > 0.4 + 1e-9) continue
+      if (l < 0.025 - 1e-9 || l > lMax + 1e-9) continue
       const w = [a, g, d, l]
       const eq = equityOf(ids, w)
       if (eq < 0.3 || eq > 0.95) continue
       ws++
       const e = fastEval(train, ids.map(pos), w, c, plan.legacyMultiple)
-      sets.push({ holdings: ids.map((id, j) => ({ fundId: id, weight: Math.round(w[j] * 100) / 100 })), train: e.fi, equity: eq })
+      sets.push({ holdings: ids.map((id, j) => ({ fundId: id, weight: Math.round(w[j] * 1000) / 1000 })), train: e.fi, trainPreserve: e.preserve, equity: eq, reserveMonths: Math.round(l * 12 * REF_MULTIPLE) })
     }
     progress?.('Optimising weights', 0.45 + (0.3 * (ci + 1)) / top.length)
   }
+  const preserveBest = [...sets].sort((x, y) => x.trainPreserve - y.trainPreserve)[0]
   sets.sort((x, y) => x.train - y.train)
   // keep diverse finalists: best 8, at most 3 per fund combination
   const finalists: OptCandidate[] = []
@@ -188,7 +200,8 @@ export function optimise(plan: Plan, N = 400, progress?: (msg: string, frac: num
     topCombos: top,
     finalists,
     chosen: finalists[0],
+    preserveBest,
     scenarioLabels: scen.map((s) => s.label),
-    note: 'Screening uses a pre-tax constant-mix closed form with a class-based tax drag; the chosen portfolio and every finalist are re-evaluated in the full tax engine before any number is shown as a recommendation.',
+    note: 'Screening uses a fast pre-tax constant-mix closed form with a class-based tax drag. Its corpus figures rank portfolios; they are not the plan’s required corpus. Run the full-engine comparison above (it includes F once the optimiser has run) for figures with the full tax engine.',
   }
 }

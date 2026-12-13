@@ -1,0 +1,2344 @@
+{
+  "observedOn": "2026-12-13",
+  "methodology": "All values come from web-search result snippets/summaries; direct page fetches (AMC sites, Value Research, AMFI, mfapi, 5paisa) were blocked by this session's network policy, so no factsheet PDF was read directly. Values are mostly from secondary aggregators and frequently conflicted; the chosen value is the most recent dated one with conflicts recorded in notes. Treat every number as UNVERIFIED until checked against the AMC factsheet. Null = not found or sources too inconsistent. turnover, sharpe, beta and most allocations were not obtainable.",
+  "funds": [
+    {
+      "id": "ppfas-flexi",
+      "name": "Parag Parikh Flexi Cap Fund - Direct Growth",
+      "amc": "PPFAS Mutual Fund",
+      "category": "Equity: Flexi Cap",
+      "benchmark": "Nifty 500 TRI",
+      "inceptionDirect": "2013-05-24",
+      "aumCr": {
+        "value": 145071,
+        "asOf": "2026-11-11"
+      },
+      "ter": {
+        "value": 0.69,
+        "asOf": "2026-11-11"
+      },
+      "exitLoad": null,
+      "managers": [
+        {
+          "name": "Rajeev Thakkar",
+          "since": null
+        },
+        {
+          "name": "Raj Mehta",
+          "since": null
+        },
+        {
+          "name": "Raunak Onkar",
+          "since": null
+        },
+        {
+          "name": "Rukun Tarachandani",
+          "since": null
+        },
+        {
+          "name": "Tejas Soman",
+          "since": null
+        },
+        {
+          "name": "Mansi Kariya",
+          "since": null
+        },
+        {
+          "name": "Aishwarya Dhar",
+          "since": null
+        }
+      ],
+      "returns": {
+        "asOf": "2026-11-11",
+        "y1": null,
+        "y3": 13.39,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": 75.25,
+        "equityIntl": 10.07,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [
+        "HDFC Bank (7.49%, Nov 2026 per 5paisa)",
+        "Power Grid Corporation",
+        "ITC",
+        "ICICI Bank",
+        "Coal India"
+      ],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/blog/parag-parikh-flexi-cap-fund-direct-growth-nav-11-nov-2026",
+          "what": "NAV 94.88, 3Y CAGR 13.39%, fund size Rs145,071 Cr, TER 0.69% (11 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/blog/parag-parikh-flexi-cap-overseas-exposure-meta-netflix-october-2026",
+          "what": "Oct 2026 portfolio: overseas equity 10.07%, India equity 75.25% (excl. arbitrage/REITs)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://taxguru.in/?p=1087130",
+          "what": "Base TER Direct 0.53% (Aug 2026) - base TER excl. GST",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.valueresearchonline.com/funds/19701/parag-parikh-flexi-cap-fund-direct-plan/",
+          "what": "5Y annualised 13.20% as of 2026-07-29",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "5Y return 13.20% is as of 2026-07-29 (Value Research), not same date as 3Y; not stored in returns.y5. Base TER 0.53% vs total 0.69-0.70%. Exit load conflicting in sources (believed 2% <365d / 1% <730d with 10% free units) - verify in SID. Inception date taken from task brief, not independently verified."
+    },
+    {
+      "id": "uti-nifty50",
+      "name": "UTI Nifty 50 Index Fund - Direct Growth",
+      "amc": "UTI Mutual Fund",
+      "category": "Equity: Index Fund (Large Cap)",
+      "benchmark": "Nifty 50 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 28064,
+        "asOf": "2026-11-09"
+      },
+      "ter": {
+        "value": 0.25,
+        "asOf": "2026-11-09"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-09",
+        "y1": null,
+        "y3": 9.9,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/uti-nifty-50-index-fund-direct-growth",
+          "what": "NAV 176.44, 3Y CAGR 9.90%, TER 0.25%, fund size ~Rs28,064 Cr (9 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.indmoney.com/mutual-funds/uti-nifty-50-index-fund-growth-option-direct-5603",
+          "what": "AUM ~29.5K Cr as of Aug 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER sources range 0.17-0.26%; Value Research base TER 0.18%. AUM sources conflict (one 5paisa page shows 16,924 Cr - treated as error)."
+    },
+    {
+      "id": "hdfc-nifty50",
+      "name": "HDFC Nifty 50 Index Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Equity: Index Fund (Large Cap)",
+      "benchmark": "Nifty 50 TRI",
+      "inceptionDirect": "2013-01-01",
+      "aumCr": {
+        "value": 22727.99,
+        "asOf": "2026-12-07"
+      },
+      "ter": {
+        "value": 0.29,
+        "asOf": "2026-12"
+      },
+      "exitLoad": null,
+      "managers": [
+        {
+          "name": "Nandita Menezes",
+          "since": null
+        }
+      ],
+      "returns": {
+        "asOf": "2026-11-25",
+        "y1": null,
+        "y3": 10.19,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 11.51
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://upstox.com/mutual-funds/hdfc-nifty-50-index-fund-direct-growth-details-104260",
+          "what": "NAV 253.75 (7 Dec 2026), AUM Rs22,727.99 Cr, TER ~0.29%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-06/Fund%20Facts%20-%20HDFC%20NIFTY%2050%20Index%20Fund_June%2026.pdf",
+          "what": "Official Fund Facts June 2026 (not readable here)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Since-inception 11.51% from aggregator, date approximate. Other TER figures 0.31-0.36% are older."
+    },
+    {
+      "id": "icici-nifty50",
+      "name": "ICICI Prudential Nifty 50 Index Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Equity: Index Fund (Large Cap)",
+      "benchmark": "Nifty 50 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 16839.3,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.24,
+        "asOf": "2026-11-25"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-25",
+        "y1": null,
+        "y3": 10.2,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-pru-nifty-50-index-fund-direct-growth",
+          "what": "TER 0.24% and 3Y CAGR 10.20% as of 25 Nov 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://dhan.co/mutual-funds/icici-prudential-nifty-50-index-fund-direct-growth/",
+          "what": "AUM 16,839.30 Cr (undated)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "AUM sources 16,300-17,400 Cr; INDmoney shows 1Y -7.15%/3Y 6.40% which conflicts with others - not used."
+    },
+    {
+      "id": "uti-next50",
+      "name": "UTI Nifty Next 50 Index Fund - Direct Growth",
+      "amc": "UTI Mutual Fund",
+      "category": "Equity: Index Fund",
+      "benchmark": "Nifty Next 50 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 7199,
+        "asOf": "2026-10"
+      },
+      "ter": {
+        "value": 0.46,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-11",
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 12.76
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.indmoney.com/mutual-funds/uti-nifty-next-50-index-fund-direct-growth",
+          "what": "AUM Rs7,199 Cr (Oct 2026); since inception 12.76% p.a. (11 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.goodreturns.in/mutual-funds/uti-nifty-next-50-index-fund-direct-plan-growth-inf789fc12t1.html",
+          "what": "TER 0.46%, NAV 27.08 (25 Nov 2026), 3Y absolute 58.58%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER sources range 0.31% (VR base) to 0.47%. 3Y absolute 58.58% ~= 16.6% CAGR but not stored (derived)."
+    },
+    {
+      "id": "mo-nifty500",
+      "name": "Motilal Oswal Nifty 500 Index Fund - Direct Growth",
+      "amc": "Motilal Oswal Mutual Fund",
+      "category": "Equity: Index Fund",
+      "benchmark": "Nifty 500 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 2432,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.17,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.smallcase.com/collections/nifty-500-index-funds/",
+          "what": "Unlabelled table: ~2,432 Cr AUM, 0.17% TER",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "minimal",
+      "notes": "LOW CONFIDENCE. Appears to be largest Nifty 500 index fund (vs SBI ~780 Cr, Axis ~319 Cr) but based on one unlabelled table. Navi Nifty 500 not checked."
+    },
+    {
+      "id": "mo-midcap150",
+      "name": "Motilal Oswal Nifty Midcap 150 Index Fund - Direct Growth",
+      "amc": "Motilal Oswal Mutual Fund",
+      "category": "Equity: Index Fund (Mid Cap)",
+      "benchmark": "Nifty Midcap 150 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 3942.95,
+        "asOf": "2026-11-19"
+      },
+      "ter": {
+        "value": 0.39,
+        "asOf": "2026-11-19"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-19",
+        "y1": 0.68,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.motilaloswal.com/mutual-funds/inf247l01916/motilal-oswal-nifty-midcap-150-index-fund-direct-growth",
+          "what": "AUM 3942.95 Cr, TER 0.39%, 1Y 0.68% as of 19 Nov 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/motilal-oswal-nifty-midcap-150-index-fund-dir-growth",
+          "what": "3Y CAGR 13.72% (17 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "3Y CAGR 13.72% as of 2026-11-17 (5paisa). Since inception 21.30% CAGR per Dezerv (Oct 2026). Note: motilaloswal.com is the broking site, not the AMC."
+    },
+    {
+      "id": "uti-mom30",
+      "name": "UTI Nifty200 Momentum 30 Index Fund - Direct Growth",
+      "amc": "UTI Mutual Fund",
+      "category": "Equity: Index Fund (Factor)",
+      "benchmark": "Nifty200 Momentum 30 TRI",
+      "inceptionDirect": "2021-03-10",
+      "aumCr": {
+        "value": 7583,
+        "asOf": "2026-11"
+      },
+      "ter": {
+        "value": null,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-08",
+        "y1": 3.3,
+        "y3": 12.91,
+        "y5": 10.7,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.indmoney.com/mutual-funds/scheme/1006372/uti-nifty200-momentum-30-index-fund-direct-growth",
+          "what": "AUM Rs7,583 Cr (Nov 2026), since inception 14.3%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.goodreturns.in/mutual-funds/uti-nifty200-momentum-30-index-fund-direct-plan-growth-inf789f1aut5.html",
+          "what": "Returns 1Y 3.30/3Y 12.91/5Y 10.70 (Aug 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER conflicting (0.39% VR, 0.47% Dhan Jul 2026, 0.89% INDmoney) - left null. 5Y 10.70% inconsistent with fund age at Aug 2026 (5.4 yrs) - plausible but verify."
+    },
+    {
+      "id": "icici-lowvol30-fof",
+      "name": "ICICI Prudential Nifty 100 Low Volatility 30 ETF FOF - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Other: FoF (domestic index ETF)",
+      "benchmark": "Nifty 100 Low Volatility 30 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 1090.87,
+        "asOf": "2026-08-13"
+      },
+      "ter": {
+        "value": 0.11,
+        "asOf": "2026-08-13"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-08-13",
+        "y1": null,
+        "y3": 11.61,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": 99.72,
+        "equityIntl": 0,
+        "debt": null,
+        "cash": 0.28,
+        "gold": 0,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-pru-nifty-100-low-volatility-30-etf-fof-direct-growth",
+          "what": "TER 0.11%, AUM 1090.87 Cr, 3Y CAGR 11.61% (13 Aug 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER excludes underlying ETF TER. Data is ~4 months old."
+    },
+    {
+      "id": "hdfc-flexi",
+      "name": "HDFC Flexi Cap Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Equity: Flexi Cap",
+      "benchmark": "Nifty 500 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 124983.04,
+        "asOf": "2026-12-10"
+      },
+      "ter": {
+        "value": 0.56,
+        "asOf": "2026-12-10"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-20",
+        "y1": 6.13,
+        "y3": 18.09,
+        "y5": 17.89,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/hdfc-flexi-cap-fund-direct-growth",
+          "what": "AUM 1,24,983 Cr, TER 0.56% as of 10 Dec 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.businesstoday.in/mutual-funds/hdfc-flexi-cap-funddirect-plan-growth-option-detail-page-7527",
+          "what": "1Y 6.13%, 3Y 18.09%, 5Y 17.89%, NAV 2427.51 (20 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER conflicting: 0.56% (Dec) vs 0.75% (Nov, same site) vs 0.65-0.77% elsewhere. Manager (Roshi Jain) not verified in this pass."
+    },
+    {
+      "id": "kotak-flexi",
+      "name": "Kotak Flexicap Fund - Direct Growth",
+      "amc": "Kotak Mahindra Mutual Fund",
+      "category": "Equity: Flexi Cap",
+      "benchmark": "Nifty 500 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 52614.58,
+        "asOf": "2026-11-23"
+      },
+      "ter": {
+        "value": 0.66,
+        "asOf": "2026-11-23"
+      },
+      "exitLoad": null,
+      "managers": [
+        {
+          "name": "Harsha Upadhyaya",
+          "since": "2012-08-04"
+        }
+      ],
+      "returns": {
+        "asOf": "2026-11-23",
+        "y1": null,
+        "y3": 13.2,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://groww.in/mutual-funds/kotak-flexi-cap-fund-direct-growth",
+          "what": "AUM 52,614.58 Cr, TER 0.66%, 3Y 13.20% (23 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.kotakmf.com/mutual-funds/equity-funds/Kotak-Flexicap-Fund/Reg-G/dir-g",
+          "what": "Manager since 04/08/2012",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.policybazaar.com/mutual-funds/kotak-mahindra-mutual-fund/kotak-flexicap-fund-direct-growth/",
+          "what": "3Y 14.47%, 5Y 12.99% (Jun 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": ""
+    },
+    {
+      "id": "icici-largecap",
+      "name": "ICICI Prudential Large Cap Fund (erstwhile Bluechip) - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Equity: Large Cap",
+      "benchmark": "Nifty 100 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 76352,
+        "asOf": "2026-11-06"
+      },
+      "ter": {
+        "value": null,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-06",
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 14.61
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/icici-prudential-bluechip-fund-direct-growth-inf109k016l0",
+          "what": "NAV 122.59, AUM ~76,352 Cr, 'expense ratio 1.01%', SI CAGR 14.61% (6 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER left null: Dezerv 1.01% and AngelOne 1.05% look like regular-plan figures; Cleartax shows 0.71% for direct. Verify on factsheet."
+    },
+    {
+      "id": "nippon-largecap",
+      "name": "Nippon India Large Cap Fund - Direct Growth",
+      "amc": "Nippon India Mutual Fund",
+      "category": "Equity: Large Cap",
+      "benchmark": "Nifty 100 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 54133.66,
+        "asOf": "2026-09-23"
+      },
+      "ter": {
+        "value": null,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-08",
+        "y1": null,
+        "y3": 13.52,
+        "y5": 15.67,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.businesstoday.in/mutual-funds/nippon-india-large-cap-fund-direct-plan-growth-plan-detail-page-12011",
+          "what": "3Y 13.52%, 5Y 15.67% (Aug 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://groww.in/mutual-funds/nippon-india-large-cap-fund-direct-idcw",
+          "what": "AUM 54,133.66 Cr (scheme-level, 23 Sep 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER sources conflict 0.58-0.94% - left null."
+    },
+    {
+      "id": "icici-value",
+      "name": "ICICI Prudential Value Fund (erstwhile Value Discovery) - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Equity: Value",
+      "benchmark": "Nifty 500 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 57760.28,
+        "asOf": "2026-12-01"
+      },
+      "ter": {
+        "value": 0.79,
+        "asOf": "2026-08-31"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-12",
+        "y1": null,
+        "y3": 12.93,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": 12.76,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.icicipruamc.com/blob/knowledgecentre/factsheet-schemes/Schemes/1.%20Equity%20Schemes/ICICI%20Prudential%20Value%20Fund.pdf",
+          "what": "Official factsheet Aug 2026: Direct TER 0.79%, NAV 508.99, std dev 12.76%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-prudential-value-direct-growth",
+          "what": "AUM 57,760.28 Cr (1 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Std dev from Aug 2026 factsheet. 3Y 12.93% Dec 2026 aggregator."
+    },
+    {
+      "id": "sbi-contra",
+      "name": "SBI Contra Fund - Direct Growth",
+      "amc": "SBI Mutual Fund",
+      "category": "Equity: Contra",
+      "benchmark": "BSE 500 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 45100,
+        "asOf": "2026-09"
+      },
+      "ter": {
+        "value": 0.87,
+        "asOf": "2026-11-03"
+      },
+      "exitLoad": null,
+      "managers": [
+        {
+          "name": "Dinesh Balachandran",
+          "since": "2018-05-07"
+        },
+        {
+          "name": "Pradeep Kesavan",
+          "since": "2023-12-31"
+        }
+      ],
+      "returns": {
+        "asOf": "2026-07",
+        "y1": null,
+        "y3": 12.81,
+        "y5": 16.82,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.indmoney.com/mutual-funds/sbi-contra-fund-direct-growth",
+          "what": "AUM 45.1K Cr (Sep 2026); 3Y 12.81%, 5Y 16.82% (Jul 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/sbi-contra-fund-direct-growth",
+          "what": "TER 0.87% (3 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "AUM sources range 44-49K Cr (5paisa 30,520 Cr treated as error). Benchmark not verified in this pass."
+    },
+    {
+      "id": "kotak-midcap",
+      "name": "Kotak Midcap Fund (erstwhile Emerging Equity) - Direct Growth",
+      "amc": "Kotak Mahindra Mutual Fund",
+      "category": "Equity: Mid Cap",
+      "benchmark": "Nifty Midcap 150 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 67611,
+        "asOf": "2026-06-30"
+      },
+      "ter": {
+        "value": 0.5,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": 5.49,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.paytmmoney.com/mutual-funds/scheme/kotak-emerging-equity-scheme-direct-growth/inf174k01lt0",
+          "what": "AUM 67,611 Cr (30 Jun 2026), TER 0.50%, 1Y 5.49%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Weak data: TER 0.33-0.50% across sources; returns undated."
+    },
+    {
+      "id": "hdfc-midcap",
+      "name": "HDFC Mid Cap Fund (erstwhile Mid-Cap Opportunities) - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Equity: Mid Cap",
+      "benchmark": "Nifty Midcap 150 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 100858.31,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.76,
+        "asOf": "2026-10-29"
+      },
+      "exitLoad": "1% if redeemed within 365 days",
+      "managers": [],
+      "returns": {
+        "asOf": "2026-07",
+        "y1": null,
+        "y3": 19.78,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+          "what": "TER 0.76% (29 Oct 2026); 3Y 19.78% (Jul 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+          "what": "Fund size 1,00,858.31 Cr (date ~Jul 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "AUM conflict: 5paisa shows 65,394 Cr (29 Oct 2026). Groww ~1 lakh Cr more consistent with fund being largest midcap fund; verify."
+    },
+    {
+      "id": "nippon-smallcap",
+      "name": "Nippon India Small Cap Fund - Direct Growth",
+      "amc": "Nippon India Mutual Fund",
+      "category": "Equity: Small Cap",
+      "benchmark": "Nifty Smallcap 250 TRI",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 76903,
+        "asOf": "2026-11-19"
+      },
+      "ter": {
+        "value": 0.69,
+        "asOf": "2026-11-19"
+      },
+      "exitLoad": "1% within 365 days (per Cleartax snippet; verify)",
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-19",
+        "y1": null,
+        "y3": null,
+        "y5": 17.22,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": false,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/blog/nippon-india-small-cap-fund-direct-growth-nav-19-nov-2026",
+          "what": "NAV 203.37, 5Y 17.22%, AUM 76,903 Cr, TER 0.69% (19 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://taxguru.in/?p=1092861",
+          "what": "Lump-sum/switch-in restricted since 7 Jul 2023",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://fundsindia.com/blog/?p=34317",
+          "what": "Notice 24 Mar 2026: fresh SIP/STP capped at Rs2,00,000 per instalment from 30 Mar 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "subscriptionOpen=false refers to LUMP SUM (restricted since Jul 2023, not confirmed still in force Dec 2026). SIP/STP open up to Rs2 lakh/instalment."
+    },
+    {
+      "id": "icici-baf",
+      "name": "ICICI Prudential Balanced Advantage Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Hybrid: Dynamic Asset Allocation / BAF",
+      "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 71892.46,
+        "asOf": "2026-12-01"
+      },
+      "ter": {
+        "value": 0.7,
+        "asOf": "2026-12-01"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 12.68
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.motilaloswal.com/mutual-funds/inf109k012b0/icici-prudential-balanced-advantage-direct-growth",
+          "what": "AUM 71,892.46 Cr, TER 0.70% as of 1 Dec 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Net equity allocation NOT found - check AMC factsheet. Benchmark from general knowledge, not verified this pass."
+    },
+    {
+      "id": "hdfc-baf",
+      "name": "HDFC Balanced Advantage Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Hybrid: Dynamic Asset Allocation / BAF",
+      "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 101431.73,
+        "asOf": "2026-11-27"
+      },
+      "ter": {
+        "value": 0.77,
+        "asOf": "2026-11-27"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-11-27",
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 14.53
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": 68.23,
+        "equityIntl": null,
+        "debt": 28.0,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/hdfc-balanced-advantage-fund-direct-growth-inf179k01wa6",
+          "what": "NAV 587.17, AUM 101,431.73 Cr, TER 0.77%, SI CAGR 14.53% (27 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://pbuat.policybazaar.com/mutual-funds/hdfc-mutual-fund/hdfc-balanced-advantage-fund-direct-growth/",
+          "what": "Undated: equity 68.23%, debt ~28%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Allocation is gross equity, undated; net equity (after hedges) not found. Benchmark not verified."
+    },
+    {
+      "id": "icici-multiasset",
+      "name": "ICICI Prudential Multi-Asset Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Hybrid: Multi Asset Allocation",
+      "benchmark": "Composite (Nifty 200 TRI 65% / debt / gold / commodities)",
+      "inceptionDirect": "2013-01-01",
+      "aumCr": {
+        "value": 82433,
+        "asOf": "2026-11"
+      },
+      "ter": {
+        "value": 0.85,
+        "asOf": "2026-11"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 15.79
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://upstox.com/mutual-funds/icici-prudential-multi-asset-fund-direct-growth-details-103319/",
+          "what": "Launch 01 Jan 2013 (direct)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-pru-multi-asset-fund-direct-growth",
+          "what": "AUM ~82,433 Cr, TER 0.85% (Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Equity/debt/gold allocation NOT found. TER sources 0.54-0.85%. Benchmark composition from general knowledge - verify."
+    },
+    {
+      "id": "kotak-eqsavings",
+      "name": "Kotak Equity Savings Fund - Direct Growth",
+      "amc": "Kotak Mahindra Mutual Fund",
+      "category": "Hybrid: Equity Savings",
+      "benchmark": "NIFTY Equity Savings Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 10188.1,
+        "asOf": "2026-12-03"
+      },
+      "ter": {
+        "value": 1.09,
+        "asOf": "2026-12-03"
+      },
+      "exitLoad": "1% within 90 days (Cleartax; verify)",
+      "managers": [],
+      "returns": {
+        "asOf": "2026-12-07",
+        "y1": null,
+        "y3": 9.23,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 9.79
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [
+        "Kotak Liquid Direct Growth 7.59%",
+        "Bharti Airtel 4.93%",
+        "HDFC Bank 4.38%",
+        "Triparty Repo 4.33% (Nov 2026)"
+      ],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/kotak-equity-savings-fund-direct-growth-inf174k01d28",
+          "what": "AUM 10,188.10 Cr, TER 1.0874%, SI CAGR 9.79% (3 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://groww.in/mutual-funds/kotak-equity-savings-fund-direct-growth",
+          "what": "3Y 9.23% (7 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.tickertape.in/mutualfunds/kotak-equity-savings-fund-M_KOEC",
+          "what": "Top holdings Nov 2026; base TER 0.57%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Total TER 1.09% looks high for direct (base 0.57%); verify. Equity/arbitrage/debt split not found."
+    },
+    {
+      "id": "icici-eqdebt",
+      "name": "ICICI Prudential Equity & Debt Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Hybrid: Aggressive Hybrid",
+      "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 51497,
+        "asOf": "2026-07-31"
+      },
+      "ter": {
+        "value": 1.06,
+        "asOf": "2026-07-31"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-07-31",
+        "y1": null,
+        "y3": 14.92,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-pru-equity-debt-fund-direct-growth",
+          "what": "AUM 51,497 Cr, TER 1.06%, 3Y CAGR 14.92%, NAV 455.76 (31 Jul 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Data ~4.5 months old. TER 0.92-1.06% across sources."
+    },
+    {
+      "id": "kotak-arb",
+      "name": "Kotak Arbitrage Fund (erstwhile Equity Arbitrage) - Direct Growth",
+      "amc": "Kotak Mahindra Mutual Fund",
+      "category": "Hybrid: Arbitrage",
+      "benchmark": "Nifty 50 Arbitrage Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 71931.38,
+        "asOf": "2026-02"
+      },
+      "ter": {
+        "value": 0.44,
+        "asOf": "2026-02"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-05",
+        "y1": 6.75,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/kotak-equity-arbitrage-fund-direct-growth-inf174k01lc6",
+          "what": "AUM 71,931 Cr, TER 0.44% (Feb 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.businesstoday.in/mutual-funds/kotak-equity-arbitrage-fund-direct-growth-detail-page-4411",
+          "what": "1Y 6.75% (May 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Stale data (Feb-May 2026)."
+    },
+    {
+      "id": "tata-arb",
+      "name": "Tata Arbitrage Fund - Direct Growth",
+      "amc": "Tata Mutual Fund",
+      "category": "Hybrid: Arbitrage",
+      "benchmark": "Nifty 50 Arbitrage Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 24640.68,
+        "asOf": "2026-12-09"
+      },
+      "ter": {
+        "value": null,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-12-09",
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 6.53
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/tata-arbitrage-fund-direct-growth-inf277k017q3",
+          "what": "NAV 16.56, AUM 24,640.68 Cr, SI CAGR 6.53% (9 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://rupeezy.in/mutual-funds/tata-arbitrage-fund-growth",
+          "what": "Base TER direct 0.26%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER null: aggregators show 1.52-1.57% (likely regular) vs base direct 0.26% / older 0.29-0.31%. BusinessToday 3Y 7.82%, 5Y 6.59% (undated)."
+    },
+    {
+      "id": "ppfas-liquid",
+      "name": "Parag Parikh Liquid Fund - Direct Growth",
+      "amc": "PPFAS Mutual Fund",
+      "category": "Debt: Liquid",
+      "benchmark": "CRISIL Liquid Debt A-I Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 5396.83,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.11,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": 7.08,
+        "ytmAsOf": "2026-11-30",
+        "modDuration": 0.09,
+        "modDurationAsOf": "2026-10-31",
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://rupeezy.in/mutual-funds/parag-parikh-liquid-fund-growth",
+          "what": "YTM 7.08% (30 Nov 2026); base TER 0.09%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://sharpely.in/mutual-funds/parag-parikh-liquid-fund-directgrowth/36013/holdings",
+          "what": "Mod duration 0.09 yrs, YTM 7.15% (31 Oct 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://groww.in/mutual-funds/parag-parikh-liquid-fund-direct-growth",
+          "what": "TER 0.11%, fund size 5,396.83 Cr",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Fund mostly holds G-secs/T-bills/TREPS (no corporate credit) per AMC policy - general knowledge, not verified this pass."
+    },
+    {
+      "id": "hdfc-liquid",
+      "name": "HDFC Liquid Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Debt: Liquid",
+      "benchmark": "CRISIL Liquid Debt A-I Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 75878.05,
+        "asOf": "2026-12-09"
+      },
+      "ter": {
+        "value": 0.2,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-09-06",
+        "y1": 6.51,
+        "y3": 6.95,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 6.79
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": 6.47,
+        "ytmAsOf": "2026-09",
+        "modDuration": null,
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.tickertape.in/mutualfunds/hdfc-liquid-fund-M_HDCLI",
+          "what": "AUM 75,878.05 Cr, base TER 0.17 (9 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://sharpely.in/mutual-funds/hdfc-liquid-direct-plangrowth/16167",
+          "what": "1Y 6.51%, 3Y 6.95%, YTM 6.47 (Sep 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Since inception 6.79% from Dezerv (date unclear)."
+    },
+    {
+      "id": "icici-moneymkt",
+      "name": "ICICI Prudential Money Market Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Debt: Money Market",
+      "benchmark": "CRISIL Money Market A-I Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 31009.57,
+        "asOf": "2026-11-11"
+      },
+      "ter": {
+        "value": 0.21,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": 7.29,
+        "y5": null,
+        "y10": null,
+        "sinceInception": 7.28
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": null,
+        "modDuration": null,
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://groww.in/mutual-funds/icici-prudential-money-market-fund-direct-growth",
+          "what": "TER 0.21%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://5paisa.com/mutual-funds/icici-pru-money-market-fund-direct-growth",
+          "what": "AUM ~31,010 Cr (11 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "YTM not found."
+    },
+    {
+      "id": "hdfc-corpbond",
+      "name": "HDFC Corporate Bond Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Debt: Corporate Bond",
+      "benchmark": "NIFTY Corporate Bond Index A-II",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 28928,
+        "asOf": "2026-12-04"
+      },
+      "ter": {
+        "value": 0.38,
+        "asOf": "2026-12-04"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": null,
+        "modDuration": null,
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.dezerv.in/mutual-funds/hdfc-corporate-bond-fund-direct-growth-inf179k01xd8",
+          "what": "NAV 35.26, AUM ~28,928 Cr, TER 0.38% (4 Dec 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://bsmedia.business-standard.com/_media/bs/data/general-file-upload/2026-08/Fund%20Review%20-%20HDFC%20Corp%20Bond.pdf",
+          "what": "Fund review Aug 2026: mod duration managed in 2-5 yr range",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "No 2026 YTM/duration found (Mar 2025: mod dur 3.75 yrs)."
+    },
+    {
+      "id": "icici-corpbond",
+      "name": "ICICI Prudential Corporate Bond Fund - Direct Growth",
+      "amc": "ICICI Prudential Mutual Fund",
+      "category": "Debt: Corporate Bond",
+      "benchmark": "NIFTY Corporate Bond Index A-II",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 28110,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.37,
+        "asOf": "2026-11-05"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": 8.29,
+        "ytmAsOf": "2026-11-30",
+        "modDuration": null,
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://rupeezy.in/mutual-funds/icici-prudential-corporate-bond-fund-growth",
+          "what": "TER 0.37% (base 0.32%), YTM 8.29% (30 Nov 2026), AUM ~28,110 Cr",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/icici-pru-corporate-bond-fund-direct-growth",
+          "what": "TER 0.37% (5 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "YTM 8.29% is high vs Aug 2025 7.00% - verify. AUM sources range 27-35K Cr."
+    },
+    {
+      "id": "sbi-gilt",
+      "name": "SBI Gilt Fund (erstwhile Magnum Gilt) - Direct Growth",
+      "amc": "SBI Mutual Fund",
+      "category": "Debt: Gilt",
+      "benchmark": "CRISIL Dynamic Gilt Index",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 9628.7,
+        "asOf": "2026-03-31"
+      },
+      "ter": {
+        "value": 0.46,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": 6.91,
+        "ytmAsOf": "2026-03-31",
+        "modDuration": 5.24,
+        "modDurationAsOf": "2026-03-31",
+        "aaaPct": null,
+        "sovereignPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/sbi-gilt-fund-factsheet-march-2026.pdf",
+          "what": "Official factsheet Mar 2026: AUM 9,628.70 Cr, mod dur 5.24, YTM 6.91%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://rupeezy.in/mutual-funds/sbi-magnum-gilt-fund-growth",
+          "what": "YTM 7.59% (31 Oct 2026); TER 0.50%",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Official data is Mar 2026; Oct 2026 YTM 7.59% (Rupeezy) suggests yields rose."
+    },
+    {
+      "id": "bharatbond-2032-fof",
+      "name": "BHARAT Bond ETF FOF - April 2032 - Direct Growth",
+      "amc": "Edelweiss Mutual Fund",
+      "category": "Debt: Target Maturity FoF",
+      "benchmark": "Nifty BHARAT Bond Index - April 2032",
+      "inceptionDirect": "2021-12-15",
+      "aumCr": {
+        "value": 4025,
+        "asOf": "2026-11-20"
+      },
+      "ter": {
+        "value": 0.04,
+        "asOf": "2026-11-20"
+      },
+      "exitLoad": null,
+      "managers": [
+        {
+          "name": "Rahul Dedhia",
+          "since": null
+        },
+        {
+          "name": "Hetul Raval",
+          "since": null
+        }
+      ],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": {
+        "ytm": null,
+        "modDuration": null,
+        "aaaPct": null
+      },
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/mutual-funds/bharat-bond-etf-fof-april-2032-direct-growth",
+          "what": "Fund size 4,025 Cr, TER 0.04% (20 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://upstox.com/mutual-funds/bharat-bond-etf-fof-april-2032-direct-growth-details-108789",
+          "what": "TER 0.03%, AUM 4,275 Cr (25 Jun 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "TER excludes underlying ETF TER (~0.0005%). Portfolio is AAA PSU bonds by index design; YTM not found."
+    },
+    {
+      "id": "nippon-goldsavings",
+      "name": "Nippon India Gold Savings Fund - Direct Growth",
+      "amc": "Nippon India Mutual Fund",
+      "category": "Other: FoF (Gold ETF)",
+      "benchmark": "Domestic price of gold",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 6853.99,
+        "asOf": "2026-07-22"
+      },
+      "ter": {
+        "value": 0.04,
+        "asOf": "2026-07-22"
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": "2026-07-22",
+        "y1": 43.7,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": 0,
+        "equityIntl": 0,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://dhan.co/mutual-funds/nippon-india-gold-savings-fund-direct-growth/",
+          "what": "AUM 6,853.99 Cr, TER 0.04%, 1Y 43.70% (22 Jul 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Stale (Jul 2026). TER excludes underlying ETF TER. 3Y CAGR ~32% (5paisa, undated)."
+    },
+    {
+      "id": "hdfc-gold-fof",
+      "name": "HDFC Gold ETF Fund of Fund - Direct Growth",
+      "amc": "HDFC Mutual Fund",
+      "category": "Other: FoF (Gold ETF)",
+      "benchmark": "Domestic price of gold",
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": 11766.04,
+        "asOf": null
+      },
+      "ter": {
+        "value": 0.18,
+        "asOf": null
+      },
+      "exitLoad": "1% if redeemed within 15 days",
+      "managers": [],
+      "returns": {
+        "asOf": "2026-03",
+        "y1": null,
+        "y3": 33.7,
+        "y5": 25.3,
+        "y10": 16.6,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://groww.in/mutual-funds/hdfc-gold-fund-direct-growth",
+          "what": "TER 0.18%, AUM 11,766.04 Cr; 3Y 33.7/5Y 25.3/10Y 16.6% (NAV date Mar 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://cleartax.in/mutual-funds/hdfc-mutual-fund/hdfc-gold-etf-fund-of-fund-direct/INF179K01VX0",
+          "what": "Exit load 1% within 15 days",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "Returns dated ~Mar 2026."
+    },
+    {
+      "id": "mo-sp500",
+      "name": "Motilal Oswal S&P 500 Index Fund - Direct Growth",
+      "amc": "Motilal Oswal Mutual Fund",
+      "category": "Other: Index Fund (International)",
+      "benchmark": "S&P 500 TRI (INR)",
+      "inceptionDirect": "2020-04-15",
+      "aumCr": {
+        "value": 3276,
+        "asOf": "2026-11-09"
+      },
+      "ter": {
+        "value": 0.64,
+        "asOf": "2026-11-09"
+      },
+      "exitLoad": "1% within 7 days",
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": 0,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": 0,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": false,
+      "sources": [
+        {
+          "url": "https://cleartax.in/mutual-funds/motilal-oswal-mutual-fund/motilal-oswal-s-p-500-index-fund-direct/INF247L01AG2",
+          "what": "SIP and lump sum restricted by fund house (NAV date 22 Oct 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/mutual-funds/motilal-oswal-sp-500-index-fund-direct-growth",
+          "what": "AUM ~3,276 Cr, TER 0.64% (9 Nov 2026)",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "partial",
+      "notes": "subscriptionOpen=false per Cleartax/Kuvera (Oct 2026); 5paisa page still shows purchase flow - conflicting. INDmoney AUM 4,584 Cr (Oct 2026)."
+    },
+    {
+      "id": "baroda-aqua-fof",
+      "name": "Baroda BNP Paribas Aqua Fund of Fund - Direct Growth",
+      "amc": "Baroda BNP Paribas Mutual Fund",
+      "category": "Other: FoF (Overseas)",
+      "benchmark": null,
+      "inceptionDirect": null,
+      "aumCr": {
+        "value": null,
+        "asOf": null
+      },
+      "ter": {
+        "value": null,
+        "asOf": null
+      },
+      "exitLoad": null,
+      "managers": [],
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y3": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "turnover": null,
+      "allocation": {
+        "equityDomestic": null,
+        "equityIntl": null,
+        "debt": null,
+        "cash": null,
+        "gold": null,
+        "arbitrage": null
+      },
+      "risk": {
+        "stdDev": null,
+        "sharpe": null,
+        "beta": null
+      },
+      "debtStats": null,
+      "topHoldings": [],
+      "subscriptionOpen": true,
+      "sources": [
+        {
+          "url": "https://www.businesstoday.in/mutual-funds/story/why-are-mutual-funds-stopping-international-sips-heres-how-sebis-overseas-investment-cap-works-543752-2026-07-18",
+          "what": "Jul 2026: only international scheme accepting both lump sum and new SIPs without restriction",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "completeness": "minimal",
+      "notes": "Added as the open-for-subscription international FoF. No fund metrics gathered."
+    }
+  ],
+  "indices": [
+    {
+      "id": "nifty50-tri",
+      "name": "Nifty 50 TRI",
+      "returns": {
+        "asOf": "2026-11-30",
+        "y1": 0.82,
+        "y5": 10.29,
+        "y10": null,
+        "sinceInception": null
+      },
+      "risk": {
+        "stdDev": null,
+        "beta": null
+      },
+      "sources": [
+        {
+          "url": "https://www.tatamutualfund.com/blogs/nifty-50-vs-nifty-next-50-vs-nifty-midcap-150-how-do-these-benchmarks-differ",
+          "what": "Tata MF blog citing niftyindices factsheets as of 30 Nov 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "notes": "Secondary source; verify against https://www.niftyindices.com/Factsheet/ind_nifty50.pdf"
+    },
+    {
+      "id": "niftynext50-tri",
+      "name": "Nifty Next 50 TRI",
+      "returns": {
+        "asOf": "2026-11-30",
+        "y1": 7.98,
+        "y5": 13.08,
+        "y10": null,
+        "sinceInception": null
+      },
+      "risk": {
+        "stdDev": null,
+        "beta": null
+      },
+      "sources": [
+        {
+          "url": "https://www.tatamutualfund.com/blogs/nifty-50-vs-nifty-next-50-vs-nifty-midcap-150-how-do-these-benchmarks-differ",
+          "what": "Tata MF blog citing niftyindices factsheets as of 30 Nov 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "notes": "Secondary source."
+    },
+    {
+      "id": "niftymidcap150-tri",
+      "name": "Nifty Midcap 150 TRI",
+      "returns": {
+        "asOf": "2026-11-30",
+        "y1": 3.52,
+        "y5": 16.24,
+        "y10": null,
+        "sinceInception": null
+      },
+      "risk": {
+        "stdDev": null,
+        "beta": null
+      },
+      "sources": [
+        {
+          "url": "https://www.tatamutualfund.com/blogs/nifty-50-vs-nifty-next-50-vs-nifty-midcap-150-how-do-these-benchmarks-differ",
+          "what": "Tata MF blog citing niftyindices factsheets as of 30 Nov 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ],
+      "notes": "Blog table header mislabelled ('Nifty Next 50 Returns'); assignment to Midcap 150 inferred - verify."
+    },
+    {
+      "id": "nifty500-tri",
+      "name": "Nifty 500 TRI",
+      "returns": {
+        "asOf": null,
+        "y1": null,
+        "y5": null,
+        "y10": null,
+        "sinceInception": null
+      },
+      "risk": {
+        "stdDev": null,
+        "beta": null
+      },
+      "sources": [],
+      "notes": "Not found for Nov 2026."
+    }
+  ],
+  "context": {
+    "internationalFundsStatus": {
+      "asOf": "2026-12",
+      "summary": "Industry-wide RBI/SEBI overseas cap of USD 7bn (plus USD 1bn for overseas ETFs) still in force; no increase confirmed. Most of ~60 international schemes closed to lump sum and new SIPs. Reported exceptions: Baroda BNP Paribas Aqua FoF (open lump sum + SIP, Jul 2026); Edelweiss reopened six international schemes from 7 Dec 2026 with Rs25,000/PAN/day cap (terms unclear); Invesco reopened three international FoFs with Rs10 lakh/day/PAN limit subject to headroom; HSBC resumed limited monthly SIPs in three overseas funds. Axis, Nippon India, PGIM, Franklin, Motilal Oswal suspended some/all fresh subscriptions in 2026.",
+      "sources": [
+        {
+          "url": "https://www.5paisa.com/blog/international-mutual-fund-access-changes-edelweiss-reopens-six-funds-and-sip-curbs-widen",
+          "what": "Edelweiss reopening Dec 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.5paisa.com/blog/invesco-reopens-three-international-fofs-with-rs10-lakh-daily-investment-limit",
+          "what": "Invesco reopening",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.angelone.in/news/mutual-funds/overseas-investment-caps-leave-only-12-international-mutual-funds-open-for-new-sips",
+          "what": "Only 12 intl funds open for new SIPs",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        },
+        {
+          "url": "https://www.businesstoday.in/mutual-funds/story/why-are-mutual-funds-stopping-international-sips-heres-how-sebis-overseas-investment-cap-works-543752-2026-07-18",
+          "what": "Cap mechanics, Jul 2026",
+          "observed": "2026-12-13",
+          "method": "web-search snippet (page not fetched: host blocked by session network policy)"
+        }
+      ]
+    }
+  }
+}

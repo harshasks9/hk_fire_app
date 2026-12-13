@@ -35,7 +35,8 @@ export function buildInput(plan: Plan, o: RunOpts = {}): SimInput {
   const funds = portfolio.map((h) => {
     const f = FUND_BY_ID[h.fundId]
     if (!f) throw new Error(`Unknown fund ${h.fundId}`)
-    return f
+    const ov = plan.fundOverrides?.[h.fundId]
+    return ov ? { ...f, ...ov } : f
   })
   const wsum = portfolio.reduce((s, h) => s + h.weight, 0)
   const weights = portfolio.map((h) => h.weight / (wsum || 1))
@@ -122,7 +123,7 @@ export interface RawSingle {
   minRealToday: Float64Array
   minRatio: Float64Array
   avgRatio: Float64Array
-  taxRatio: Float64Array // lifetime tax / gross withdrawals
+  taxRatio: Float64Array // lifetime tax on withdrawals / gross withdrawals (rebalancing tax excluded)
   realYear: Float32Array // n × (years+1)
   nomYear: Float32Array
   sums: Float64Array // tax, taxW, rebal, taxToday, gross, net, netToday, prin, gain, cost, fyG, fyN, fyT
@@ -164,7 +165,7 @@ export function rawSingle(plan: Plan, corpus: number, o: RunOpts, p0: number, p1
     R.minRealToday[i] = r.minReal / inp.preFactor
     R.minRatio[i] = r.minIncomeRatio
     R.avgRatio[i] = r.avgIncomeRatio
-    R.taxRatio[i] = r.totalGross > 0 ? r.totalTax / r.totalGross : 0
+    R.taxRatio[i] = r.totalGross > 0 ? (r.totalTax - r.totalTaxRebal) / r.totalGross : 0
     R.realYear[i * Y] = corpus / inp.preFactor
     R.nomYear[i * Y] = corpus
     const s = r.series!
@@ -248,7 +249,7 @@ export interface SingleStats {
   meanTotalGross: number
   meanTotalNet: number
   meanTotalNetToday: number
-  effectiveTaxRate: number // median across paths of lifetime tax / gross withdrawals
+  effectiveTaxRate: number // median across paths of lifetime withdrawal tax / gross withdrawals
   initialGrossRate: number
   initialNetRate: number
   firstYear: { gross: number; net: number; tax: number }
@@ -330,7 +331,7 @@ export function finaliseSingle(plan: Plan, corpus: number, o: RunOpts, R: RawSin
     initialGrossRate: S[10] / N / corpus,
     initialNetRate: S[11] / N / corpus,
     firstYear: { gross: S[10] / N, net: S[11] / N, tax: S[12] / N },
-    waterfall: { gross: S[4] / N, principal: S[7] / N, gains: S[8] / N, tax: S[0] / N, costs: S[9] / N, net: S[5] / N },
+    waterfall: { gross: S[4] / N, principal: S[7] / N, gains: S[8] / N, tax: S[1] / N, costs: S[9] / N, net: S[5] / N },
     minRealToday: { median: quantile(sortedCopy(R.minRealToday), 0.5), p5: quantile(sortedCopy(R.minRealToday), 0.05) },
     legacyHistogram: { edges, counts },
     avgIncomeRatio: R.avgRatio.reduce((a, b) => a + b, 0) / N,

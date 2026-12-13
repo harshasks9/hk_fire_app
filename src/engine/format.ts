@@ -33,7 +33,7 @@ export function inr(x: number, digits?: number): string {
   if (a >= CRORE) {
     const v = a / CRORE
     const d = digits ?? (v >= 100 ? 0 : v >= 10 ? 1 : 2)
-    return `${sign}₹${v.toFixed(d)} Cr`
+    return `${sign}₹${v >= 1000 ? Number(v.toFixed(d)).toLocaleString('en-IN', { maximumFractionDigits: d }) : v.toFixed(d)} Cr`
   }
   if (a >= LAKH) {
     const v = a / LAKH

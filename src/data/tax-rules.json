@@ -1,0 +1,205 @@
+{
+  "observedOn": "2026-12-13",
+  "methodNote": "Research was done with web search only. Direct page fetches were blocked by the sandbox network policy (icicipruamc.com and assetmanagement.hsbc.co.in failed DNS). No primary text (Finance Act 2026 or Income-tax Act 2025 sections) was read in full. 'verified' means several independent sources agree, including official incometaxindia.gov.in search snippets or AMC reckoners. 'secondary' means only blog or news consensus. 'unverified' means sources conflict or none were found.",
+  "items": [
+    {
+      "id": "equity_stcg",
+      "rule": "Equity-oriented MF (>=65% domestic listed equity, or FoF investing >=90% in such funds): STCG on units held <=12 months is taxed at a flat 20% plus surcharge and cess. STT must be paid on redemption.",
+      "rate": 0.20,
+      "holdingMonths": 12,
+      "effective": "2024-07-23",
+      "section": "1961 Act s.111A; 2025 Act s.196 (per AMC reckoners and secondary mapping)",
+      "sources": [
+        {"title": "Mirae Asset Tax Reckoner FY 2026-27", "url": "https://www.miraeassetmf.co.in/docs/default-source/tax-reckoner/tax-reckoner-2026-27.pdf", "observed": "2026-12-13"},
+        {"title": "ICICI Pru Tax Reckoner 2026-27 (search snippet)", "url": "https://www.icicipruamc.com/blob/knowledgecentre/tax_reckoner/Tax%20Reckoner%202026-27.pdf", "observed": "2026-12-13"},
+        {"title": "Business Standard: Budget 2026 keeps LTCG rates unchanged", "url": "https://www.business-standard.com/budget/news/budget-2026-ltcg-tax-rates-unchanged-for-fy27-fm-sitharaman-126020100424_1.html", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Rate was 15% before 23 Jul 2024. Budget 2026 made no change."
+    },
+    {
+      "id": "equity_ltcg",
+      "rule": "Equity-oriented MF held >12 months: LTCG above Rs 1.25 lakh per financial year (aggregate across listed equity, equity MF and business trusts) is taxed at 12.5% without indexation, plus surcharge and cess. Grandfathering continues: cost of acquisition for units bought before 1 Feb 2018 is the higher of actual cost and the lower of FMV on 31 Jan 2018 and sale value.",
+      "rate": 0.125,
+      "exemption": 125000,
+      "holdingMonths": 12,
+      "effective": "2024-07-23",
+      "section": "1961 Act s.112A (grandfathering in s.112A and s.55(2)(ac)); 2025 Act s.198 (secondary mapping)",
+      "sources": [
+        {"title": "Tata MF: Post-Budget 2026 tax map for equity investors", "url": "https://www.tatamutualfund.com/blogs/post-budget-2026-new-tax-map-equity-investors", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept: section 112A page", "url": "https://www.incometaxindia.gov.in/w/section-112a-60", "observed": "2026-12-13"},
+        {"title": "Bajaj AMC: LTCG on mutual funds 2026", "url": "https://www.bajajamc.com/knowledge-centre/common-things-to-know-about-ltcg-on-mutual-funds", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Rate was 10% and exemption Rs 1 lakh before 23 Jul 2024. The rate and exemption are verified. I found no source confirming how the 31-Jan-2018 grandfathering is worded in the 2025 Act or which section holds it. It is generally understood to be carried over (the 2025 Act was a rewrite without policy change), but the exact section is unverified."
+    },
+    {
+      "id": "specified_mf",
+      "rule": "Specified mutual fund (s.50AA), as redefined by Finance (No.2) Act 2024: a fund investing more than 65% of its total proceeds in debt and money-market instruments, or a fund investing 65% or more in units of such a fund. Gains on units acquired on or after 1 Apr 2023 are always deemed short-term and taxed at slab rates, whatever the holding period. No indexation. Units acquired before 1 Apr 2023 follow the normal rules: 24 months for unlisted units, LTCG at 12.5% without indexation.",
+      "rate": "slab",
+      "holdingMonths": null,
+      "effective": "2023-04-01 (deeming); new >65%-debt definition from AY 2026-27, i.e. 1 Apr 2025 or 1 Apr 2026 per conflicting sources",
+      "section": "1961 Act s.50AA; 2025 Act definition in s.76(5)(b) per ICICI Pru reckoner snippet",
+      "sources": [
+        {"title": "TaxGuru: amendment to specified MF definition, Budget 2024", "url": "https://taxguru.in/income-tax/amendment-specified-mutual-fund-definition-section-50AA-budget-2024.html", "observed": "2026-12-13"},
+        {"title": "FreeFincal: What is a Specified Mutual Fund (Finance Bill 2024)", "url": "https://freefincal.com/what-is-a-specified-mutual-fund-according-to-finance-bill-2024/", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept: section 50AA page", "url": "https://www.incometaxindia.gov.in/w/section-21-110", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "The redefinition came from Finance (No.2) Act 2024, not Finance Act 2025. Finance Act 2025 only clarified s.50AA. Sources conflict on the effective date of the new definition (1 Apr 2025 vs 1 Apr 2026 / AY 2026-27). For FY 2026-27 redemptions the new >65%-debt definition applies either way. Under the old definition (<=35% domestic equity), gold, international and hybrid funds bought from Apr 2023 were also slab-taxed. Under the new definition they are not."
+    },
+    {
+      "id": "other_mf",
+      "rule": "Other MFs that are neither equity-oriented nor specified: gold funds/FoFs, international equity FoFs, hybrids with 35-65% equity, and multi-asset or balanced-advantage funds with <65% equity. Unlisted units: long-term after 24 months, LTCG at 12.5% without indexation, STCG at slab rate. Listed units (ETFs such as gold ETFs and international ETFs): long-term after 12 months.",
+      "rate": 0.125,
+      "stcgRate": "slab",
+      "holdingMonths": 24,
+      "holdingMonthsListed": 12,
+      "effective": "2024-07-23 (rates/holding periods); 2025-04-01 or 2026-04-01 (exit from specified-MF deeming, see specified_mf)",
+      "section": "1961 Act s.2(42A) and s.112; 2025 Act s.197 (secondary mapping for s.112)",
+      "sources": [
+        {"title": "Business Standard: Budget 2024 brings relief for gold ETFs, equity FoFs, international schemes", "url": "https://www.business-standard.com/amp/budget/news/budget-2024-brings-relief-for-gold-etfs-equity-fofs-international-schemes-124072301258_1.html", "observed": "2026-12-13"},
+        {"title": "ClearTax: Gold ETFs vs mutual funds taxation", "url": "https://cleartax.in/s/gold-etfs-vs-mutual-funds-taxation-guide", "observed": "2026-12-13"},
+        {"title": "Zerodha Fund House: ETF taxation 2026", "url": "https://www.zerodhafundhouse.com/blog/understanding-etf-taxation-in-india-a-simplified-guide-in-2025/", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "Units in these funds bought between 1 Apr 2023 and the switch to the new definition, and redeemed before the switch, were slab-taxed. After the switch, sources say normal 24m/12.5% treatment applies, including to units bought from Apr 2023. AMFI's Budget 2026 submission flagged ambiguity over whether a FoF investing in multiple equity schemes counts as equity-oriented ('another fund'). Treat equity FoFs other than single-fund equity FoFs as 'other'."
+    },
+    {
+      "id": "arbitrage_equity_savings",
+      "rule": "Arbitrage funds and equity savings funds count as equity-oriented because gross equity exposure, including hedged or arbitrage positions, is >=65%. Equity STCG 20% (<=12m) and LTCG 12.5% above Rs 1.25 lakh (>12m) apply. Check each scheme's gross equity; some conservative 'equity savings' or hybrid schemes fall below 65% and are taxed as 'other'.",
+      "rate": 0.125,
+      "stcgRate": 0.20,
+      "exemption": 125000,
+      "holdingMonths": 12,
+      "effective": "2024-07-23",
+      "section": "Same as equity_stcg/equity_ltcg",
+      "sources": [
+        {"title": "Bajaj AMC: Arbitrage fund taxation", "url": "https://www.bajajamc.com/knowledge-centre/arbitrage-fund-taxation", "observed": "2026-12-13"},
+        {"title": "Value Research: equity savings and arbitrage vs debt", "url": "https://www.valueresearchonline.com/stories/225070/equity-savings-income-arbitrage-debt-fund-alternatives-better-post-tax-returns/", "observed": "2026-12-13"},
+        {"title": "Business Standard: STT hike on F&O to eat into arbitrage fund returns", "url": "https://www.business-standard.com/budget/news/stt-hike-on-f-o-trades-to-eat-into-arbitrage-fund-returns-experts-126020201189_1.html", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "The Budget 2026 F&O STT hike (futures 0.02% to 0.05%, options 0.10% to 0.15%, from 1 Apr 2026) is a cost inside arbitrage funds. It lowers their returns but does not change investor-level tax."
+    },
+    {
+      "id": "slabs_new_regime",
+      "rule": "Default new regime for FY 2026-27, unchanged from FY 2025-26: 0-4L nil; 4-8L 5%; 8-12L 10%; 12-16L 15%; 16-20L 20%; 20-24L 25%; >24L 30%. Standard deduction for salary/pension is Rs 75,000.",
+      "brackets": [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [null, 0.30]],
+      "effective": "2025-04-01 (FY 2025-26), continued for FY 2026-27",
+      "section": "1961 Act s.115BAC; 2025 Act s.202",
+      "sources": [
+        {"title": "ClearTax: Section 202 new tax regime", "url": "https://cleartax.in/s/section-202-new-tax-regime", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept: section 202 page", "url": "https://www.incometaxindia.gov.in/w/section-202-78", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept FAQs Budget 2026", "url": "https://incometaxindia.gov.in/Documents/Budget2026/FAQs-Budget-2026.pdf", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Budget 2026 made no slab change. Old-regime slabs are not covered here."
+    },
+    {
+      "id": "rebate_87a",
+      "rule": "New regime rebate: up to Rs 60,000 where total income is <=Rs 12 lakh, with marginal relief just above Rs 12 lakh (tax limited to income above 12L; effective up to about 12.7L). The rebate is NOT available against tax on special-rate income (111A STCG, 112/112A LTCG). Total income including such gains still counts toward the 12L test.",
+      "rebateMax": 60000,
+      "rebateIncomeLimit": 1200000,
+      "effective": "2025-04-01",
+      "section": "1961 Act s.87A (special-rate exclusion proviso added by Finance Act 2025); 2025 Act s.156",
+      "sources": [
+        {"title": "Income Tax Dept: section 156 page", "url": "https://www.incometaxindia.gov.in/w/section-156-84", "observed": "2026-12-13"},
+        {"title": "Taxgarden: Income tax slab rates FY 2026-27", "url": "https://taxgarden.in/blog/income-tax-slab-rates-fy-2026-27-ay-2027-28", "observed": "2026-12-13"},
+        {"title": "CAclubindia: New tax regime FY 2026-27 slab, rebate, marginal relief", "url": "https://www.caclubindia.com/articles/new-tax-regime-fy-202627-complete-slab-rebate-marginal-relief-reference-56353.asp", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "Several secondary sources agree that the rebate is unavailable against special-rate CG tax. Primary text not read. Whether slab-taxed specified-MF gains (normal income) get the rebate: yes in principle, because they are taxed at slab rates, but not directly verified. For SWP modelling, equity CG tax cannot be wiped out by the rebate."
+    },
+    {
+      "id": "surcharge_cess",
+      "rule": "Surcharge on income tax: 10% for total income >50L to 1Cr; 15% for >1Cr to 2Cr; 25% for >2Cr (new regime caps at 25%, the 37% band above 5Cr applies only under the old regime). Surcharge on tax attributable to dividends and to 111A/112/112A capital gains is capped at 15%. Marginal relief applies at each threshold. Health and Education Cess is 4% of tax plus surcharge.",
+      "surchargeBands": [[5000000, 0.10], [10000000, 0.15], [20000000, 0.25]],
+      "surchargeCapOnCG": 0.15,
+      "cess": 0.04,
+      "effective": "2023-04-01 (25% new-regime cap, Finance Act 2023); continued via Finance Act 2026 First Schedule",
+      "section": "Finance Act First Schedule; 2025 Act First Schedule references dividend/CG 'as referred to in section 210(7)' per Income Tax Dept snippet",
+      "sources": [
+        {"title": "Income Tax Dept: What is surcharge and how it is computed", "url": "https://www.incometaxindia.gov.in/w/what-is-surcharge-and-how-it-is-computed-", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept: First Schedule", "url": "https://www.incometaxindia.gov.in/w/first-schedule-104", "observed": "2026-12-13"},
+        {"title": "ClearTax: Surcharge and marginal relief AY 2026-27", "url": "https://cleartax.in/s/marginal-relief-surcharge", "observed": "2026-12-13"},
+        {"title": "CAclubindia: Finance Act 2026 notified", "url": "https://www.caclubindia.com/news/finance-act-2026-notified-new-income-tax-rates-surcharge-structure-key-changes-explained-26385.asp", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Slab-taxed specified-MF gains are ordinary income, so they can attract surcharge up to 25%. Only special-rate CG and dividends are capped at 15%."
+    },
+    {
+      "id": "loss_setoff",
+      "rule": "STCL can be set off against both STCG and LTCG. LTCL can be set off only against LTCG. Capital losses cannot be set off against other heads. Unabsorbed capital losses carry forward for 8 tax years, but only if the return is filed by the due date. Losses carried from the 1961 Act keep their character and remaining years under the s.536 savings clause. A proposed one-time relief to set old LTCL against STCG was dropped from the final 2025 Act.",
+      "carryForwardYears": 8,
+      "effective": "Long-standing; 2025 Act from 2026-04-01",
+      "section": "1961 Act s.70, s.74; 2025 Act s.111 (carry forward), s.536 (transition)",
+      "sources": [
+        {"title": "Income Tax Dept: section 111 (2025 Act)", "url": "https://www.incometaxindia.gov.in/w/section-111-102", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept: Set-off and carry forward of losses", "url": "https://www.incometaxindia.gov.in/w/set-off-and-carry-forward-of-losses", "observed": "2026-12-13"},
+        {"title": "Business Today: One-time LTCL set-off against STCG removed in final Act", "url": "https://www.businesstoday.in/amp/personal-finance/tax/story/tax-code-2026-one-time-ltcl-set-off-against-stcg-removed-in-final-income-tax-act-what-does-this-mean-516051-2026-02-13", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Within a year, the usual order is: set losses against gains taxed at higher rates first where the law permits. The Rs 1.25L 112A exemption applies to LTCG left after set-off."
+    },
+    {
+      "id": "stt_stamp",
+      "rule": "STT on redemption (sale to the MF) of equity-oriented fund units is 0.001% of redemption value, paid by the seller. No STT on purchase, and none on non-equity or debt funds. Stamp duty on MF purchase or allotment (including SIP and switch-in) is 0.005%. No stamp duty on redemption. 0.015% applies on demat transfers of units.",
+      "sttRedemptionEquity": 0.00001,
+      "stampDutyPurchase": 0.00005,
+      "effective": "STT rate since 2013-06-01; stamp duty since 2020-07-01; unchanged by Budget 2026",
+      "section": "Finance (No.2) Act 2004 Chapter VII s.98 (STT); Indian Stamp Act 1899 as amended by Finance Act 2019",
+      "sources": [
+        {"title": "Tata MF: Post-Budget 2026 (STT on equity MF redemption continues at 0.001%)", "url": "https://www.tatamutualfund.com/blogs/post-budget-2026-new-tax-map-equity-investors", "observed": "2026-12-13"},
+        {"title": "Taxmann: Mutual fund taxation - STT and stamp duty", "url": "https://www.taxmann.com/post/blog/mutual-fund-taxation-in-india", "observed": "2026-12-13"},
+        {"title": "Aditya Birla Capital: stamp duty on MF investments", "url": "https://www.adityabirlacapital.com/abc-of-money/all-about-stamp-duty-and-its-impact-on-mutual-fund-investments", "observed": "2026-12-13"}
+      ],
+      "confidence": "verified",
+      "notes": "Exchange sale of equity ETF units pays delivery STT of 0.1% instead. Not modelled here."
+    },
+    {
+      "id": "nri_tds",
+      "rule": "TDS on NRI redemptions is deducted on the gain (not the proceeds) at: equity STCG 20%; equity LTCG 12.5% (most AMCs apply this to the whole gain without the Rs 1.25L exemption, which is recovered via the ITR); specified MF (debt, bought on or after 1 Apr 2023) 30%, i.e. the top slab rate; other funds LTCG 12.5%, STCG 30%. Surcharge (by income band, 15% cap on CG) and 4% cess are added. A lower-deduction certificate or treaty relief (with TRC and Form 10F) can reduce TDS.",
+      "tds": {"equitySTCG": 0.20, "equityLTCG": 0.125, "specifiedMF": 0.30, "otherLTCG": 0.125, "otherSTCG": 0.30},
+      "effective": "2024-07-23 rates; 2025 Act from 2026-04-01",
+      "section": "1961 Act s.195 / s.196D-type rules; 2025 Act s.393(2) (secondary)",
+      "sources": [
+        {"title": "TrustNRI: NRI redemption tax by asset class FY 2026-27", "url": "https://www.trustnri.in/learn/nri-redemption-tax-guide", "observed": "2026-12-13"},
+        {"title": "Rudo Wealth: NRI MF redemption TDS", "url": "https://www.rudowealth.com/blog/tds-on-mutual-fund-redemption-nri", "observed": "2026-12-13"},
+        {"title": "CompanyJi: TDS rate chart FY 2026-27 under IT Act 2025", "url": "https://companyji.com/learn/tds-rates-chart-fy-2026-27-income-tax-act-2025/", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "TDS is not final tax. The NRI files an ITR and the slab or rebate result decides the refund. NRIs do not get the s.87A/156 rebate benefit on special-rate gains, and the basic exemption cannot be set against special-rate CG for non-residents. The 'other STCG 30%' figure is the usual AMC practice and was not separately verified."
+    },
+    {
+      "id": "nri_dtaa_singapore",
+      "rule": "India-Singapore DTAA after the 2016 protocol: gains on SHARES of Indian companies acquired on or after 1 Apr 2017 are taxable in India (Art. 13(4A)). Gains on other property not covered elsewhere fall under the residual Art. 13(5) and are taxable only in the state of residence. Mumbai ITAT (Anushka Sanjay Shah, order dated 26 Mar 2025, AY 2022-23) held that Indian MF units are not 'shares', so a Singapore-resident's gains on MF units (debt and equity, STCG) are taxable only in Singapore under Art. 13(5). A similar argument has been raised for UAE residents under India-UAE DTAA Art. 13(5).",
+      "rate": 0,
+      "effective": "Protocol 2016 (gains on shares from 2017-04-01); ITAT order 2025-03-26",
+      "section": "India-Singapore DTAA Art. 13(4A), 13(5); 1961 Act s.90 / 2025 Act s.159 (treaty override; new-Act section unverified)",
+      "sources": [
+        {"title": "KPMG Flash News: Anushka Sanjay Shah", "url": "https://www.in.kpmg.com/taxflashnews/KPMG-Flash-News-Anushka-Sanjay-Shah.pdf", "observed": "2026-12-13"},
+        {"title": "Moneylife: NRI investor wins tax battle over Rs 1.35 crore MF gains", "url": "https://www.moneylife.in/article/nri-investor-wins-tax-battle-over-rs135-crore-capital-gains-on-mutual-funds/76815.html", "observed": "2026-12-13"},
+        {"title": "SS Partners: Singapore-resident NRIs and MF redemptions under India-Singapore DTAA", "url": "https://www.sspartners.in/blog/cross-border-capital-gains-taxation-for-singapore-resident-nris-real-estate-and-mutual-fund-redemptions-under-the-india-singapore-dtaa", "observed": "2026-12-13"},
+        {"title": "Republic World: Can Singapore-resident NRIs claim MF gains tax-free (Aug 2026)", "url": "https://www.republicworld.com/opinion/can-singapore-resident-nris-claim-indian-mutual-fund-capital-gains-as-tax-free-in-india-2026-08-17-134931", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "This is a tribunal-level ruling and is persuasive only. It does not bind other benches or courts. I found no report of a High Court decision either way and could not confirm whether the Revenue appealed. I found no Finance Act 2025 or 2026 amendment deeming MF units to be shares for treaty purposes (none located, so unverified rather than confirmed absent). In practice AMCs still deduct TDS. Relief requires a TRC, Form 10F, PAN, ITR filing, and passing the LOB/PPT tests (Art. 24A LOB in the Singapore treaty; the MLI PPT also applies). Singapore does not tax capital gains, so if the claim succeeds the effective tax is 0. For modelling, treat 0% as a scenario, not a base case."
+    },
+    {
+      "id": "budget_2026_27",
+      "rule": "Budget 2026-27 (presented 1 Feb 2026; Finance Act 2026 assented about 30 Mar 2026): (a) no change to equity STCG 20%, LTCG 12.5%, Rs 1.25L exemption, holding periods or slabs; (b) STT on futures up from 0.02% to 0.05% and on options up from 0.10% to 0.15%, from 1 Apr 2026, with no change to equity delivery or MF redemption STT; (c) buyback proceeds taxed as capital gains instead of deemed dividend from 1 Apr 2026, with extra tax for promoters; (d) SGB maturity exemption limited to original-issue subscribers held to maturity; (e) no deduction for interest expense against dividend or MF-unit income (single source); (f) Income-tax Act 2025 in force from 1 Apr 2026, a renumbering and rewrite with no change to CG rates.",
+      "effective": "2026-04-01",
+      "section": "Finance Act 2026; Income-tax Act 2025",
+      "sources": [
+        {"title": "Tata MF: Post-Budget 2026 new tax map", "url": "https://www.tatamutualfund.com/blogs/post-budget-2026-new-tax-map-equity-investors", "observed": "2026-12-13"},
+        {"title": "Business Standard: How Budget 2026 impacts your investments", "url": "https://www.business-standard.com/budget/news/how-budget-2026-impacts-your-investments-stocks-gold-and-mutual-funds-126020200254_1.html", "observed": "2026-12-13"},
+        {"title": "IndiaInfoline: Union Budget 2026-27 implications for mutual funds", "url": "https://www.indiainfoline.com/blog/union-budget-2026-27-implications-for-mutual-funds", "observed": "2026-12-13"},
+        {"title": "FreeFincal: Budget 2026 dividends taxed without interest deductions", "url": "https://freefincal.com/?p=336743", "observed": "2026-12-13"},
+        {"title": "Income Tax Dept FAQs Budget 2026", "url": "https://incometaxindia.gov.in/Documents/Budget2026/FAQs-Budget-2026.pdf", "observed": "2026-12-13"}
+      ],
+      "confidence": "secondary",
+      "notes": "Points (a)-(c) are corroborated by multiple sources. The exact buyback rates for promoters and point (e) rest on one or two secondary sources. I did not read the enacted Finance Act 2026 text. No mid-year (post-April 2026) changes affecting MF redemptions were found as of 2026-12-13."
+    }
+  ]
+}
